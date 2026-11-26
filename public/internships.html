@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Performance-Based Internships | Skyinten Technologies</title>
+  <meta name="description" content="Skyinten's performance-based internship placement framework. Vetted candidate pipeline for tech startups.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="bg-dark text-light">
+
+  <!-- TOP ANNOUNCEMENT BAR -->
+  <div class="announcement-bar">
+    <div class="container announcement-container">
+      <div class="announcement-content">
+        <span class="badge-fire"><i class="fa-solid fa-fire"></i> Hiring Cohort</span>
+        <span class="announcement-msg">Over 120+ top-performing graduates placed in paid tech internships this quarter.</span>
+        <a href="/courses" class="announcement-link">Join a Cohort <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAVIGATION BAR -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="/" class="brand-logo">
+        <div class="logo-symbol"><i class="fa-solid fa-bolt"></i></div>
+        <span class="brand-name">SKY<span>INTEN</span></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="/" class="nav-item">Home</a>
+        <a href="/courses" class="nav-item">Courses</a>
+        <a href="/hackathons" class="nav-item">Hackathons</a>
+        <a href="/internships" class="nav-item active" style="color: #fff; font-weight: 700;">Internships</a>
+        <a href="/about" class="nav-item">About Us</a>
+        <a href="/contact" class="nav-item">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div id="authActionsLoggedOut" class="auth-buttons">
+          <button class="btn btn-outline" onclick="openModal('loginModal')">Sign In</button>
+          <button class="btn btn-primary" onclick="openModal('registerModal')">Get Started</button>
+        </div>
+        <div id="authActionsLoggedIn" class="auth-buttons" style="display: none;">
+          <a href="/dashboard" class="btn btn-outline"><i class="fa-solid fa-user-circle"></i> <span id="navUserName">Dashboard</span></a>
+          <button class="btn btn-ghost" onclick="logout()"><i class="fa-solid fa-right-from-bracket"></i></button>
+        </div>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle Navigation">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- PAGE HERO -->
+  <section class="courses-hero-section">
+    <!-- SVG Technical Grid / Blueprint Background -->
+    <div class="hero-art-bg">
+      <svg class="hero-svg-canvas" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+        <defs>
+          <pattern id="internGridPattern" width="48" height="48" patternUnits="userSpaceOnUse">
+            <path d="M 48 0 L 0 0 0 48" fill="none" stroke="rgba(2, 132, 199, 0.07)" stroke-width="1" />
+            <circle cx="0" cy="0" r="1.5" fill="rgba(2, 132, 199, 0.2)" />
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#internGridPattern)" />
+      </svg>
+    </div>
+
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+
+    <div class="container courses-hero-container">
+      <div class="courses-hero-content">
+        <div class="pill-badge"><i class="fa-solid fa-briefcase"></i> Merit-Based Career Placement</div>
+        <h1 class="courses-hero-title">
+          Performance-Based <span class="gradient-text">Internship Acceleration</span>
+        </h1>
+        <p class="courses-hero-subtitle">
+          We eliminate random applicant screening. At Skyinten, your code quality, pull request history, and capstone delivery earn you direct interview invitations with hiring startups and tech companies.
+        </p>
+
+        <div class="hero-cta-group" style="margin-bottom: 0;">
+          <a href="/courses" class="btn btn-primary btn-sm">Explore Eligible Programs <i class="fa-solid fa-arrow-right"></i></a>
+          <a href="/contact" class="btn btn-secondary btn-sm"><i class="fa-solid fa-handshake"></i> Hire Our Graduates</a>
+        </div>
+      </div>
+
+      <!-- Right Side Placement Metrics Card -->
+      <div class="courses-hero-sidebar">
+        <div class="courses-stats-card">
+          <div class="c-stats-header">
+            <div class="status-indicator">
+              <span class="status-dot"></span> Q4 Placement Drive Active
+            </div>
+            <span class="c-badge-pill">Verified</span>
+          </div>
+
+          <div class="c-stats-grid">
+            <div class="c-stat-box">
+              <span class="c-stat-num">94%</span>
+              <span class="c-stat-lbl">Placement</span>
+            </div>
+            <div class="c-stat-box">
+              <span class="c-stat-num">120+</span>
+              <span class="c-stat-lbl">Placed Q4</span>
+            </div>
+            <div class="c-stat-box">
+              <span class="c-stat-num">100+</span>
+              <span class="c-stat-lbl">Partners</span>
+            </div>
+            <div class="c-stat-box">
+              <span class="c-stat-num">₹15k–45k</span>
+              <span class="c-stat-lbl">Stipend</span>
+            </div>
+          </div>
+
+          <div class="c-feature-list">
+            <div class="c-feature-item">
+              <i class="fa-solid fa-circle-check"></i>
+              <span>Direct technical interviews upon >85% milestone</span>
+            </div>
+            <div class="c-feature-item">
+              <i class="fa-solid fa-circle-check"></i>
+              <span>Production Git & system architecture evaluation</span>
+            </div>
+            <div class="c-feature-item">
+              <i class="fa-solid fa-circle-check"></i>
+              <span>1-on-1 mock drills coached by senior engineers</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TIMELINE WORKFLOW -->
+  <section class="internships-section" style="padding-top: 40px;">
+    <div class="container">
+      <div class="section-header">
+        <div class="pill-badge"><i class="fa-solid fa-stairs"></i> The 3-Step Pathway</div>
+        <h2 class="section-title">How You Earn an Internship</h2>
+        <p class="section-desc">Transparent benchmarks that convert effort directly into professional opportunity.</p>
+      </div>
+
+      <div class="timeline-steps">
+        <div class="step-card">
+          <div class="step-number">01</div>
+          <div class="step-icon"><i class="fa-solid fa-code"></i></div>
+          <h3 class="step-title">Course Mastery & Attendance</h3>
+          <p class="step-desc">Engage consistently with live and recorded modules, maintain >85% lab attendance, and complete weekly code submissions on time.</p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-number">02</div>
+          <div class="step-icon"><i class="fa-solid fa-microchip"></i></div>
+          <h3 class="step-title">Capstone & Benchmark Review</h3>
+          <p class="step-desc">Build and defend a production-grade capstone project. Mentors grade architecture design, test coverage, code efficiency, and documentation.</p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-number">03</div>
+          <div class="step-icon"><i class="fa-solid fa-award"></i></div>
+          <h3 class="step-title">Direct Corporate Matching</h3>
+          <p class="step-desc">Top-ranked learners skip initial resume filters and enter technical interview rounds with our verified network of tech partners.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RECRUITER PARTNERS -->
+  <section class="features-section" style="background: #f8fafc; border-top: 1px solid var(--border-color);">
+    <div class="container">
+      <div class="section-header">
+        <div class="pill-badge"><i class="fa-solid fa-handshake"></i> Our Corporate Network</div>
+        <h2 class="section-title">Companies Hiring Skyinten Alumni</h2>
+        <p class="section-desc">From fast-scaling Series A ventures to enterprise software houses.</p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-box">
+          <div class="f-icon"><i class="fa-solid fa-layer-group"></i></div>
+          <h4>Novastack Systems</h4>
+          <p>Cloud infrastructure & DevOps tooling company hiring full-stack engineers and site reliability specialists.</p>
+        </div>
+        <div class="feature-box">
+          <div class="f-icon"><i class="fa-solid fa-robot"></i></div>
+          <h4>Apex Dynamics</h4>
+          <p>Autonomous warehouse robotics startup hiring computer vision and ROS2 developers.</p>
+        </div>
+        <div class="feature-box">
+          <div class="f-icon"><i class="fa-solid fa-brain"></i></div>
+          <h4>Cognitive Cloud</h4>
+          <p>Enterprise AI agency deploying multimodal LLM agents and intelligent data analytics workflows.</p>
+        </div>
+        <div class="feature-box">
+          <div class="f-icon"><i class="fa-solid fa-shield-halved"></i></div>
+          <h4>CyberFort Security</h4>
+          <p>FinTech & cloud security platform recruiting backend architects and automated QA engineers.</p>
+        </div>
+      </div>
+
+      <div class="hiring-callout" style="margin-top: 50px;">
+        <div class="hiring-info">
+          <h3>Are you a tech company looking to hire tested talent?</h3>
+          <p>Receive pre-screened junior and mid-level software engineers without recruiting fees.</p>
+        </div>
+        <a href="/contact?subject=Corporate+Hiring+Partnership" class="btn btn-primary">Partner with Skyinten</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-container">
+      <div class="footer-col brand-col">
+        <a href="/" class="brand-logo">
+          <div class="logo-symbol"><i class="fa-solid fa-bolt"></i></div>
+          <span class="brand-name">SKY<span>INTEN</span></span>
+        </a>
+        <p class="footer-tagline">Skyinten Technologies Pvt. Ltd. — The ultimate career accelerator for ambitious software developers.</p>
+      </div>
+      <div class="footer-col footer-accordion">
+        <h4 onclick="toggleFooterDropdown(this)">Navigation <i class="fa-solid fa-chevron-down footer-arrow"></i></h4>
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/courses">All Courses</a></li>
+          <li><a href="/hackathons">Hackathon Hero 2026</a></li>
+          <li><a href="/internships">Internship Framework</a></li>
+        </ul>
+      </div>
+      <div class="footer-col footer-accordion">
+        <h4 onclick="toggleFooterDropdown(this)">Company <i class="fa-solid fa-chevron-down footer-arrow"></i></h4>
+        <ul>
+          <li><a href="/about">About Skyinten</a></li>
+          <li><a href="/contact">Contact Support</a></li>
+          <li><a href="/dashboard">Student Portal</a></li>
+        </ul>
+      </div>
+      <div class="footer-col footer-accordion">
+        <h4 onclick="toggleFooterDropdown(this)">Policies <i class="fa-solid fa-chevron-down footer-arrow"></i></h4>
+        <ul>
+          <li><a href="javascript:void(0)" onclick="openPolicyModal('refund')">7-Day Refund Policy</a></li>
+          <li><a href="javascript:void(0)" onclick="openPolicyModal('delivery')">Digital Delivery Terms</a></li>
+          <li><a href="javascript:void(0)" onclick="openPolicyModal('privacy')">Privacy Policy</a></li>
+          <li><a href="javascript:void(0)" onclick="openPolicyModal('terms')">Terms of Service</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        <p>&copy; 2026 Skyinten Technologies Pvt. Ltd. All rights reserved.</p>
+        <div class="footer-bottom-links">
+          <a href="javascript:void(0)" onclick="openPolicyModal('privacy')">Privacy Policy</a>
+          <a href="javascript:void(0)" onclick="openPolicyModal('terms')">Terms &amp; Conditions</a>
+          <a href="javascript:void(0)" onclick="openPolicyModal('delivery')">Shipping Policy</a>
+          <a href="javascript:void(0)" onclick="openPolicyModal('refund')">Cancellation &amp; Refunds</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

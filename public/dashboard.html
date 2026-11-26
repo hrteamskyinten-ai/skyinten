@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Portal & Dashboard | Skyinten Technologies</title>
+  <meta name="description" content="Skyinten Student Dashboard. Access enrolled course modules, hackathon progress, and internship readiness benchmarks.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="bg-dark text-light">
+
+  <!-- NAVIGATION BAR -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="/" class="brand-logo">
+        <div class="logo-symbol"><i class="fa-solid fa-bolt"></i></div>
+        <span class="brand-name">SKY<span>INTEN</span></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="/" class="nav-item">Home</a>
+        <a href="/courses" class="nav-item">Courses</a>
+        <a href="/hackathons" class="nav-item">Hackathons</a>
+        <a href="/internships" class="nav-item">Internships</a>
+        <a href="/about" class="nav-item">About Us</a>
+        <a href="/contact" class="nav-item">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div id="authActionsLoggedOut" class="auth-buttons">
+          <button class="btn btn-outline" onclick="openModal('loginModal')">Sign In</button>
+          <button class="btn btn-primary" onclick="openModal('registerModal')">Get Started</button>
+        </div>
+        <div id="authActionsLoggedIn" class="auth-buttons" style="display: none;">
+          <a href="/dashboard" class="btn btn-outline active"><i class="fa-solid fa-user-circle"></i> <span id="navUserName">Dashboard</span></a>
+          <button class="btn btn-ghost" onclick="logout()"><i class="fa-solid fa-right-from-bracket"></i></button>
+        </div>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle Navigation">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- DASHBOARD CONTAINER -->
+  <section class="dashboard-page-section" style="padding: 50px 0 90px 0;">
+    <div class="container">
+      <div id="notLoggedInPrompt" style="display: none; text-align: center; padding: 60px 20px; background: var(--bg-card); border-radius: var(--radius-lg); border: 1px solid var(--border-color);">
+        <div class="logo-symbol" style="margin: 0 auto 20px auto;"><i class="fa-solid fa-lock"></i></div>
+        <h2>Student Authentication Required</h2>
+        <p style="color: var(--text-muted); margin: 12px 0 24px 0;">Please log in or create an account to view your enrolled courses and benchmarks.</p>
+        <button class="btn btn-primary btn-lg" onclick="openModal('loginModal')">Sign In to Dashboard</button>
+        <button class="btn btn-outline btn-lg" onclick="openModal('registerModal')" style="margin-left: 10px;">Create Account</button>
+      </div>
+
+      <div id="loggedInDashboard" style="display: none;">
+        <!-- Header Profile -->
+        <div class="dashboard-header" style="background: var(--bg-card); padding: 28px; border-radius: var(--radius-lg); border: 1px solid var(--border-color);">
+          <div class="user-info">
+            <div class="avatar" style="width: 58px; height: 58px; font-size: 1.6rem;"><i class="fa-solid fa-user-graduate"></i></div>
+            <div>
+              <h2 id="pageDashUserName" style="font-size: 1.6rem;">Student Name</h2>
+              <p id="pageDashUserEmail" style="color: var(--text-muted); font-size: 0.95rem;">student@skyinten.com</p>
+            </div>
+          </div>
+          <div class="dash-badges">
+            <span class="badge-fire"><i class="fa-solid fa-shield-check"></i> Verified Learner</span>
+            <button class="btn btn-outline" onclick="logout()" style="margin-left: 14px;"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+          </div>
+        </div>
+
+        <!-- Dashboard Navigation Tabs -->
+        <div class="dashboard-tabs" style="margin-top: 30px;">
+          <button class="dash-tab active" onclick="switchPageDashTab('pTabEnrollments')"><i class="fa-solid fa-book-open"></i> Enrolled Courses</button>
+          <button class="dash-tab" onclick="switchPageDashTab('pTabHackathons')"><i class="fa-solid fa-trophy"></i> Hackathon Registrations</button>
+          <button class="dash-tab" onclick="switchPageDashTab('pTabInternship')"><i class="fa-solid fa-chart-line"></i> Internship Readiness & Reviews</button>
+        </div>
+
+        <!-- Tab Contents -->
+        <div class="dash-content-body">
+          <!-- Courses Tab -->
+          <div id="pTabEnrollments" class="dash-tab-pane active">
+            <div id="pageDashEnrollmentsList" class="dash-list">
+              <!-- Rendered via JS -->
+            </div>
+          </div>
+
+          <!-- Hackathon Tab -->
+          <div id="pTabHackathons" class="dash-tab-pane">
+            <div id="pageDashHackathonsList" class="dash-list">
+              <!-- Rendered via JS -->
+            </div>
+          </div>
+
+          <!-- Internship Tab -->
+          <div id="pTabInternship" class="dash-tab-pane">
+            <div class="internship-eval-card" style="background: var(--bg-card); border-radius: var(--radius-lg); padding: 32px; border: 1px solid var(--border-color);">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+                <h3>Internship Qualification Benchmark</h3>
+                <span class="badge-live">Benchmarking Active</span>
+              </div>
+              <p style="color: var(--text-muted);">Learners with scores exceeding 85% are automatically submitted to startup referral batches.</p>
+              
+              <div style="margin: 24px 0;">
+                <div style="display: flex; justify-content: space-between; font-weight: 700; margin-bottom: 6px;">
+                  <span>Current Metric Score</span>
+                  <span class="score-highlight">88% (Placement Ready)</span>
+                </div>
+                <div class="progress-bar-container" style="height: 14px;">
+                  <div class="progress-bar-fill" style="width: 88%;"></div>
+                </div>
+              </div>
+
+              <div class="checklist-items" style="margin-bottom: 30px;">
+                <div class="check-row"><i class="fa-solid fa-check text-success"></i> Course Work Attendance (>85% Completed)</div>
+                <div class="check-row"><i class="fa-solid fa-check text-success"></i> Capstone Pull Request Code Review Passed</div>
+                <div class="check-row"><i class="fa-solid fa-check text-success"></i> Verified Completion Certificate Generated</div>
+                <div class="check-row"><i class="fa-solid fa-clock text-warning"></i> Round 1 Technical Mock Interview</div>
+              </div>
+
+              <button class="btn btn-primary btn-lg" onclick="alert('Interview slot request dispatched to the placement coordinator!')">
+                <i class="fa-solid fa-calendar-check"></i> Schedule Placement Mock Interview
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AUTH MODALS -->
+  <div class="modal-overlay" id="loginModal">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal('loginModal')">&times;</button>
+      <div class="modal-header">
+        <div class="logo-symbol small"><i class="fa-solid fa-bolt"></i></div>
+        <h3>Welcome Back</h3>
+        <p>Sign in to your Skyinten Student Dashboard</p>
+      </div>
+      <form id="loginForm" onsubmit="handleLogin(event)">
+        <div class="form-group"><label>Email Address</label><input type="email" id="loginEmail" required class="form-input"></div>
+        <div class="form-group"><label>Password</label><input type="password" id="loginPassword" required class="form-input"></div>
+        <button type="submit" class="btn btn-primary btn-block">Sign In</button>
+        <div id="loginFeedback" class="form-feedback"></div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="registerModal">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal('registerModal')">&times;</button>
+      <div class="modal-header">
+        <div class="logo-symbol small"><i class="fa-solid fa-bolt"></i></div>
+        <h3>Create Your Account</h3>
+        <p>Start learning with lifetime access</p>
+      </div>
+      <form id="registerForm" onsubmit="handleRegister(event)">
+        <div class="form-group"><label>Full Name</label><input type="text" id="regName" required class="form-input"></div>
+        <div class="form-group"><label>Email Address</label><input type="email" id="regEmail" required class="form-input"></div>
+        <div class="form-group"><label>Phone Number</label><input type="tel" id="regPhone" class="form-input"></div>
+        <div class="form-group"><label>Password</label><input type="password" id="regPassword" required class="form-input"></div>
+        <button type="submit" class="btn btn-primary btn-block">Complete Registration</button>
+        <div id="registerFeedback" class="form-feedback"></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-container">
+      <div class="footer-col brand-col">
+        <a href="/" class="brand-logo">
+          <div class="logo-symbol"><i class="fa-solid fa-bolt"></i></div>
+          <span class="brand-name">SKY<span>INTEN</span></span>
+        </a>
+        <p class="footer-tagline">Skyinten Technologies Pvt. Ltd. — The ultimate career accelerator for ambitious software developers.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/courses">All Courses</a></li>
+          <li><a href="/hackathons">Hackathon Hero 2026</a></li>
+          <li><a href="/internships">Internship Framework</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="/about">About Skyinten</a></li>
+          <li><a href="/contact">Contact Support</a></li>
+          <li><a href="/dashboard">Student Portal</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Policies</h4>
+        <ul>
+          <li><a href="javascript:void(0)" onclick="openPolicyModal('refund')">7-Day Refund Policy</a></li>
+          <li><a href="javascript:void(0)" onclick="openPolicyModal('delivery')">Digital Delivery Terms</a></li>
+          <li><a href="javascript:void(0)" onclick="openPolicyModal('privacy')">Privacy Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container d-flex justify-between align-center">
+        <p>&copy; 2026 Skyinten Technologies Pvt. Ltd. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      initDashboardPage();
+    });
+
+    async function initDashboardPage() {
+      const notLoggedIn = document.getElementById('notLoggedInPrompt');
+      const loggedIn = document.getElementById('loggedInDashboard');
+
+      if (!currentUser) {
+        if (notLoggedIn) notLoggedIn.style.display = 'block';
+        if (loggedIn) loggedIn.style.display = 'none';
+        return;
+      }
+
+      if (notLoggedIn) notLoggedIn.style.display = 'none';
+      if (loggedIn) loggedIn.style.display = 'block';
+
+      document.getElementById('pageDashUserName').textContent = currentUser.name;
+      document.getElementById('pageDashUserEmail').textContent = currentUser.email;
+
+      try {
+        const res = await fetch(`/api/dashboard/${currentUser.id}`);
+        const data = await res.json();
+
+        // Render enrollments
+        const enrollList = document.getElementById('pageDashEnrollmentsList');
+        if (data.enrollments && data.enrollments.length > 0) {
+          enrollList.innerHTML = data.enrollments.map(enr => `
+            <div class="dash-item-card" style="padding: 24px;">
+              <div>
+                <h3 style="font-size: 1.25rem; margin-bottom: 6px;">${enr.courseTitle}</h3>
+                <p style="font-size: 0.88rem; color: #94a3b8;">Enrolled: ${new Date(enr.date).toLocaleDateString()} • Progress: ${enr.progress}% • Lifetime Access</p>
+                <div class="progress-bar-container" style="max-width: 350px; margin: 10px 0;">
+                  <div class="progress-bar-fill" style="width: ${enr.progress}%;"></div>
+                </div>
+              </div>
+              <div style="display: flex; gap: 10px;">
+                <button class="btn btn-outline" onclick="alert('Accessing Video Library & Cloud Lab Sandbox...')">
+                  <i class="fa-solid fa-play"></i> Watch Lectures
+                </button>
+                <button class="btn btn-primary" onclick="alert('Accessing Github Classroom repository...')">
+                  <i class="fa-solid fa-code"></i> Open Repo
+                </button>
+              </div>
+            </div>
+          `).join('');
+        } else {
+          enrollList.innerHTML = `
+            <div style="text-align: center; padding: 40px; background: var(--bg-card); border-radius: var(--radius-md); border: 1px solid var(--border-color);">
+              <p style="color: #94a3b8; margin-bottom: 16px; font-size: 1.1rem;">You are not enrolled in any program yet.</p>
+              <a href="/courses" class="btn btn-primary">Browse All Programs</a>
+            </div>
+          `;
+        }
+
+        // Render hackathons
+        const hackList = document.getElementById('pageDashHackathonsList');
+        if (data.hackathons && data.hackathons.length > 0) {
+          hackList.innerHTML = data.hackathons.map(h => `
+            <div class="dash-item-card" style="padding: 24px;">
+              <div>
+                <h3 style="font-size: 1.25rem; margin-bottom: 6px;">Hackathon Hero 2026</h3>
+                <p style="font-size: 0.88rem; color: #94a3b8;">Track: ${h.track} • Team: ${h.teamName}</p>
+                <p style="font-size: 0.8rem; color: #38bdf8; margin-top: 4px;"><i class="fa-solid fa-calendar"></i> Dec 12 - 14, 2026 Virtual Live</p>
+              </div>
+              <div>
+                <span class="badge-live" style="font-size: 0.9rem; padding: 6px 14px;">Confirmed Spot</span>
+              </div>
+            </div>
+          `).join('');
+        } else {
+          hackList.innerHTML = `
+            <div style="text-align: center; padding: 40px; background: var(--bg-card); border-radius: var(--radius-md); border: 1px solid var(--border-color);">
+              <p style="color: #94a3b8; margin-bottom: 16px; font-size: 1.1rem;">No hackathon registrations found.</p>
+              <a href="/hackathons" class="btn btn-accent">Register for Hackathon Hero</a>
+            </div>
+          `;
+        }
+
+      } catch (err) {
+        console.error(err);
+      }
+    }
+
+    function switchPageDashTab(tabId) {
+      document.querySelectorAll('.dash-tab').forEach(tab => tab.classList.remove('active'));
+      document.querySelectorAll('.dash-tab-pane').forEach(pane => pane.classList.remove('active'));
+
+      event.currentTarget.classList.add('active');
+      document.getElementById(tabId).classList.add('active');
+    }
+  </script>
+</body>
+</html>

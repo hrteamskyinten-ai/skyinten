@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Support | Skyinten Technologies</title>
+  <meta name="description" content="Get in touch with Skyinten Technologies. Student support, admissions, corporate sponsorships and hiring queries.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="bg-dark text-light">
+
+  <!-- NAVIGATION BAR -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="/" class="brand-logo">
+        <div class="logo-symbol"><i class="fa-solid fa-bolt"></i></div>
+        <span class="brand-name">SKY<span>INTEN</span></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="/" class="nav-item">Home</a>
+        <a href="/courses" class="nav-item">Courses</a>
+        <a href="/hackathons" class="nav-item">Hackathons</a>
+        <a href="/internships" class="nav-item">Internships</a>
+        <a href="/about" class="nav-item">About Us</a>
+        <a href="/contact" class="nav-item active" style="color: #fff; font-weight: 700;">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div id="authActionsLoggedOut" class="auth-buttons">
+          <button class="btn btn-outline" onclick="openModal('loginModal')">Sign In</button>
+          <button class="btn btn-primary" onclick="openModal('registerModal')">Get Started</button>
+        </div>
+        <div id="authActionsLoggedIn" class="auth-buttons" style="display: none;">
+          <a href="/dashboard" class="btn btn-outline"><i class="fa-solid fa-user-circle"></i> <span id="navUserName">Dashboard</span></a>
+          <button class="btn btn-ghost" onclick="logout()"><i class="fa-solid fa-right-from-bracket"></i></button>
+        </div>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle Navigation">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- PAGE HERO -->
+  <div class="page-banner">
+    <div class="glow-orb orb-1"></div>
+    <div class="container">
+      <div class="pill-badge"><i class="fa-solid fa-headset"></i> Dedicated Student & Partner Support</div>
+      <h1 class="page-title">We're Here to Help</h1>
+      <p class="page-subtitle">
+        Have questions about course curriculum, enrollment fees, Hackathon Hero logistics, or corporate hiring partnerships? Reach out directly.
+      </p>
+    </div>
+  </div>
+
+  <!-- CONTACT INFO CARDS & FORM + MAP SECTION -->
+  <section class="contact-section" style="padding-top: 24px;">
+    <div class="container">
+      <!-- Row 1: Contact Information Cards -->
+      <div class="features-grid" style="margin-bottom: 36px;">
+        <div class="feature-box">
+          <div class="f-icon"><i class="fa-solid fa-envelope"></i></div>
+          <h4>Direct Email</h4>
+          <p><strong>support@skyinten.com</strong><br>privacy@skyinten.com</p>
+        </div>
+        <div class="feature-box">
+          <div class="f-icon"><i class="fa-solid fa-clock"></i></div>
+          <h4>Office Hours</h4>
+          <p>Mon – Sat: 9:00 AM – 7:00 PM IST<br>24-hour response SLA</p>
+        </div>
+        <div class="feature-box">
+          <div class="f-icon"><i class="fa-solid fa-location-dot"></i></div>
+          <h4>Headquarters</h4>
+          <p>Skyinten Technologies Pvt. Ltd.<br>Bengaluru, Karnataka, India</p>
+        </div>
+        <div class="feature-box">
+          <div class="f-icon"><i class="fa-solid fa-shield-halved"></i></div>
+          <h4>Ticket Escalation</h4>
+          <p>Enrolled learners can open priority tickets inside the Student Portal.</p>
+        </div>
+      </div>
+
+      <!-- Row 2: Contact Form & Map -->
+      <div class="contact-card" style="grid-template-columns: 1.1fr 0.9fr;">
+        <div class="contact-form-side">
+          <div class="pill-badge" style="margin-bottom: 12px;"><i class="fa-solid fa-paper-plane"></i> Send a Message</div>
+          <h2 style="margin-bottom: 8px; color: #0f172a;">Contact Skyinten Team</h2>
+          <p style="color: #475569; margin-bottom: 24px; font-size: 0.95rem;">Our student mentors and advisory team respond within 24 business hours.</p>
+
+          <form id="contactPageForm" onsubmit="handleContactPageSubmit(event)">
+            <div class="form-group">
+              <label for="cName">Full Name</label>
+              <input type="text" id="cName" required placeholder="e.g. Priyanshu Sharma" class="form-input">
+            </div>
+            <div class="form-group">
+              <label for="cEmail">Email Address</label>
+              <input type="email" id="cEmail" required placeholder="you@domain.com" class="form-input">
+            </div>
+            <div class="form-group">
+              <label for="cSubject">Inquiry Category</label>
+              <select id="cSubject" class="form-input">
+                <option value="Course Enrollment & Syllabus">Course Enrollment & Syllabus</option>
+                <option value="Hackathon Hero 2026 Participation">Hackathon Hero 2026 Participation</option>
+                <option value="Internship & Career Placement">Internship & Career Placement</option>
+                <option value="Corporate Hiring Partnership">Corporate Hiring Partnership</option>
+                <option value="Refund & Billing Request">Refund & Billing Request</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="cMessage">Your Message</label>
+              <textarea id="cMessage" rows="4" required placeholder="Detail your query or requirement here..." class="form-input"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block btn-lg">
+              <i class="fa-solid fa-paper-plane"></i> Submit Inquiry
+            </button>
+            <div id="cFeedback" class="form-feedback"></div>
+          </form>
+        </div>
+
+        <div class="contact-map-side" style="min-height: 420px; position: relative; background: #e2e8f0; display: flex; flex-direction: column;">
+          <iframe
+            title="Skyinten Technologies Location - Bengaluru"
+            src="https://www.openstreetmap.org/export/embed.html?bbox=77.5100%2C12.9000%2C77.6800%2C13.0400&amp;layer=mapnik&amp;marker=12.9716%2C77.5946"
+            style="width: 100%; flex: 1; min-height: 380px; border: 0; display: block;"
+            loading="lazy">
+          </iframe>
+          <div style="padding: 10px 16px; background: #f8fafc; border-top: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; font-size: 0.82rem; color: #475569;">
+            <span><i class="fa-solid fa-location-dot" style="color: #0284c7;"></i> Bengaluru, Karnataka, India</span>
+            <a href="https://www.openstreetmap.org/?mlat=12.9716&amp;mlon=77.5946#map=13/12.9716/77.5946" target="_blank" rel="noopener noreferrer" style="color: #0284c7; font-weight: 600;">View Larger Map <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-container">
+      <div class="footer-col brand-col">
+        <a href="/" class="brand-logo">
+          <div class="logo-symbol"><i class="fa-solid fa-bolt"></i></div>
+          <span class="brand-name">SKY<span>INTEN</span></span>
+        </a>
+        <p class="footer-tagline">Skyinten Technologies Pvt. Ltd. — The ultimate career accelerator for ambitious software developers.</p>
+      </div>
+      <div class="footer-col footer-accordion">
+        <h4 onclick="toggleFooterDropdown(this)">Navigation <i class="fa-solid fa-chevron-down footer-arrow"></i></h4>
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/courses">All Courses</a></li>
+          <li><a href="/hackathons">Hackathon Hero 2026</a></li>
+          <li><a href="/internships">Internship Framework</a></li>
+        </ul>
+      </div>
+      <div class="footer-col footer-accordion">
+        <h4 onclick="toggleFooterDropdown(this)">Company <i class="fa-solid fa-chevron-down footer-arrow"></i></h4>
+        <ul>
+          <li><a href="/about">About Skyinten</a></li>
+          <li><a href="/contact">Contact Support</a></li>
+          <li><a href="/dashboard">Student Portal</a></li>
+        </ul>
+      </div>
+      <div class="footer-col footer-accordion">
+        <h4 onclick="toggleFooterDropdown(this)">Policies <i class="fa-solid fa-chevron-down footer-arrow"></i></h4>
+        <ul>
+          <li><a href="javascript:void(0)" onclick="openPolicyModal('refund')">7-Day Refund Policy</a></li>
+          <li><a href="javascript:void(0)" onclick="openPolicyModal('delivery')">Digital Delivery Terms</a></li>
+          <li><a href="javascript:void(0)" onclick="openPolicyModal('privacy')">Privacy Policy</a></li>
+          <li><a href="javascript:void(0)" onclick="openPolicyModal('terms')">Terms of Service</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        <p>&copy; 2026 Skyinten Technologies Pvt. Ltd. All rights reserved.</p>
+        <div class="footer-bottom-links">
+          <a href="javascript:void(0)" onclick="openPolicyModal('privacy')">Privacy Policy</a>
+          <a href="javascript:void(0)" onclick="openPolicyModal('terms')">Terms &amp; Conditions</a>
+          <a href="javascript:void(0)" onclick="openPolicyModal('delivery')">Shipping Policy</a>
+          <a href="javascript:void(0)" onclick="openPolicyModal('refund')">Cancellation &amp; Refunds</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script>
+    // Prefill subject if query param passed
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('subject')) {
+      const el = document.getElementById('cSubject');
+      if (el) el.value = params.get('subject');
+    }
+
+    async function handleContactPageSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('cName').value.trim();
+      const email = document.getElementById('cEmail').value.trim();
+      const subject = document.getElementById('cSubject').value;
+      const message = document.getElementById('cMessage').value.trim();
+      const feedback = document.getElementById('cFeedback');
+
+      feedback.textContent = 'Transmitting message...';
+      feedback.className = 'form-feedback';
+
+      try {
+        const res = await fetch('/api/contact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, email, subject, message })
+        });
+        const data = await res.json();
+        if (data.success) {
+          feedback.textContent = data.message;
+          feedback.className = 'form-feedback success';
+          document.getElementById('contactPageForm').reset();
+        } else {
+          feedback.textContent = data.message;
+          feedback.className = 'form-feedback error';
+        }
+      } catch (err) {
+        feedback.textContent = 'Error sending message.';
+        feedback.className = 'form-feedback error';
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Skyinten - Accelerate Your Tech Career | Courses, Hackathons & Internships</title>
+  <meta name="description" content="Skyinten Technologies - Industry-aligned tech courses, Hackathon Hero, performance-based internships, and certified mentorship.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="bg-dark text-light">
+
+  <!-- TOP ANNOUNCEMENT BAR -->
+  <div class="announcement-bar">
+    <div class="container announcement-container">
+      <div class="announcement-content">
+        <span class="badge-fire"><i class="fa-solid fa-fire"></i> Live</span>
+        <span class="announcement-msg"><strong>Hackathon Hero 2026</strong> is live! Win ₹2.5L+ prizes & placements.</span>
+        <a href="#hackathons" class="announcement-link">Register Now <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAVIGATION BAR -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="#" class="brand-logo">
+        <div class="logo-symbol">
+          <i class="fa-solid fa-bolt"></i>
+        </div>
+        <span class="brand-name">SKY<span>INTEN</span></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="/" class="nav-item active">Home</a>
+        <a href="/courses" class="nav-item">Courses</a>
+        <a href="/hackathons" class="nav-item">Hackathons</a>
+        <a href="/internships" class="nav-item">Internships</a>
+        <a href="/about" class="nav-item">About Us</a>
+        <a href="/contact" class="nav-item">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div id="authActionsLoggedOut" class="auth-buttons">
+          <button class="btn btn-outline" onclick="openModal('loginModal')">Sign In</button>
+          <button class="btn btn-primary" onclick="openModal('registerModal')">Get Started</button>
+        </div>
+        <div id="authActionsLoggedIn" class="auth-buttons" style="display: none;">
+          <a href="/dashboard" class="btn btn-outline"><i class="fa-solid fa-user-circle"></i> <span id="navUserName">Dashboard</span></a>
+          <button class="btn btn-ghost" onclick="logout()"><i class="fa-solid fa-right-from-bracket"></i></button>
+        </div>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle Navigation">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="hero-section">
+    <!-- Clean Minimalist Tech Waves & Grid Illustration for White Theme -->
+    <div class="hero-art-bg">
+      <svg class="hero-svg-canvas" viewBox="0 0 1440 680" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="heroGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#0284c7" stop-opacity="0.08" />
+            <stop offset="50%" stop-color="#4f46e5" stop-opacity="0.05" />
+            <stop offset="100%" stop-color="#9333ea" stop-opacity="0.02" />
+          </linearGradient>
+          <linearGradient id="heroGrad2" x1="100%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.09" />
+            <stop offset="100%" stop-color="#818cf8" stop-opacity="0.03" />
+          </linearGradient>
+          <pattern id="isometricGrid" width="48" height="48" patternUnits="userSpaceOnUse">
+            <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#e2e8f0" stroke-width="1" />
+            <circle cx="48" cy="0" r="1.5" fill="#cbd5e1" />
+          </pattern>
+        </defs>
+
+        <!-- Subtle geometric grid overlay -->
+        <rect width="100%" height="100%" fill="url(#isometricGrid)" />
+
+        <!-- Soft fluid vector curves -->
+        <path d="M-100 240 C 300 120, 650 380, 1100 180 C 1300 90, 1500 220, 1600 260 L 1600 700 L -100 700 Z" fill="url(#heroGrad1)" />
+        <path d="M-50 360 C 250 210, 700 480, 1150 280 C 1380 180, 1520 310, 1650 340 L 1650 700 L -50 700 Z" fill="url(#heroGrad2)" />
+
+        <!-- Node Connections -->
+        <g class="hero-svg-nodes">
+          <circle cx="280" cy="180" r="5" fill="#0284c7" filter="drop-shadow(0 2px 4px rgba(2,132,199,0.3))" />
+          <line x1="280" y1="180" x2="420" y2="240" stroke="#0284c7" stroke-opacity="0.25" stroke-width="1.5" stroke-dasharray="4 4" />
+          <circle cx="420" cy="240" r="4" fill="#4f46e5" />
+          <line x1="420" y1="240" x2="560" y2="190" stroke="#4f46e5" stroke-opacity="0.25" stroke-width="1.5" />
+          <circle cx="560" cy="190" r="6" fill="#0284c7" filter="drop-shadow(0 2px 6px rgba(2,132,199,0.3))" />
+          <circle cx="950" cy="220" r="5" fill="#7c3aed" filter="drop-shadow(0 2px 4px rgba(124,58,237,0.3))" />
+          <line x1="950" y1="220" x2="1120" y2="170" stroke="#7c3aed" stroke-opacity="0.25" stroke-width="1.5" stroke-dasharray="3 3" />
+          <circle cx="1120" cy="170" r="4" fill="#0284c7" />
+        </g>
+      </svg>
+    </div>
+
+    <!-- Glowing accent orbs -->
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+    <div class="container hero-container">
+      <div class="hero-content">
+        <div class="pill-badge hero-reveal-1">
+          <i class="fa-solid fa-shield-halved"></i> Official Tech Career Accelerator Platform
+        </div>
+        <h1 class="hero-title hero-reveal-2">
+          <span class="hero-text-line">Master Tech Skills.</span>
+          <span class="hero-text-line">Build Big.</span>
+          <span class="gradient-text hero-text-line">Land Verified Internships.</span>
+        </h1>
+        <p class="hero-subtitle hero-reveal-3">
+          Skyinten Technologies delivers industry-grade training, hands-on production code, high-energy hackathons, and direct performance-based internships.
+        </p>
+        <div class="hero-cta-group hero-reveal-4">
+          <a href="#courses" class="btn btn-primary btn-sm">Explore Courses <i class="fa-solid fa-arrow-right"></i></a>
+          <a href="#hackathons" class="btn btn-secondary btn-sm"><i class="fa-solid fa-trophy"></i> Join Hackathon Hero</a>
+        </div>
+        
+        <div class="hero-metrics hero-reveal-5">
+          <div class="metric-card">
+            <span class="metric-num">15,000+</span>
+            <span class="metric-label">Active Learners</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-num">94%</span>
+            <span class="metric-label">Placement Rate</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-num">4.9 / 5</span>
+            <span class="metric-label">Learner Rating</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-num">100+</span>
+            <span class="metric-label">Hiring Partners</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-card-preview">
+        <div class="interactive-hero-card">
+          <div class="card-glass-header">
+            <div class="status-indicator">
+              <span class="status-dot"></span> Active Live Cohorts
+            </div>
+            <span class="code-tag">v2.4 Production</span>
+          </div>
+          <div class="card-glass-body">
+            <div class="code-preview">
+              <div class="code-line"><span class="token-keyword">const</span> learner = <span class="token-keyword">new</span> SkyintenLearner();</div>
+              <div class="code-line">learner.<span class="token-func">enroll</span>(<span class="token-str">'Full-Stack & AI'</span>);</div>
+              <div class="code-line">learner.<span class="token-func">buildProjects</span>([<span class="token-str">'SaaS'</span>, <span class="token-str">'Robotics'</span>]);</div>
+              <div class="code-line">learner.<span class="token-func">participateHackathon</span>();</div>
+              <div class="code-line"><span class="token-comment">// Outcome: Verified Credentials & Offers</span></div>
+              <div class="code-line"><span class="token-keyword">await</span> learner.<span class="token-func">receiveInternship</span>();</div>
+            </div>
+
+            <div class="perks-strip">
+              <div class="perk-chip"><i class="fa-solid fa-check"></i> Instant Dashboard Access</div>
+              <div class="perk-chip"><i class="fa-solid fa-check"></i> Lifetime Recorded Modules</div>
+              <div class="perk-chip"><i class="fa-solid fa-check"></i> Mentorship & Doubt Clearing</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST BAR / PARTNERS CAROUSEL -->
+  <section class="trust-bar">
+    <div class="container">
+      <p class="trust-title">LEARNERS PLACED & HIRED BY LEADING TECH ORGANIZATIONS</p>
+    </div>
+    <div class="partners-carousel-wrapper">
+      <div class="partners-carousel-track">
+        <!-- Set 1 -->
+        <span class="partner-tag"><i class="fa-solid fa-microchip"></i> Novastack</span>
+        <span class="partner-tag"><i class="fa-solid fa-layer-group"></i> Apex Dynamics</span>
+        <span class="partner-tag"><i class="fa-solid fa-atom"></i> Krypton Labs</span>
+        <span class="partner-tag"><i class="fa-solid fa-cloud"></i> Cognitive Cloud</span>
+        <span class="partner-tag"><i class="fa-solid fa-brain"></i> Zenith AI</span>
+        <span class="partner-tag"><i class="fa-solid fa-network-wired"></i> HyperLink Networks</span>
+        <span class="partner-tag"><i class="fa-solid fa-database"></i> DataSphere</span>
+        <span class="partner-tag"><i class="fa-solid fa-shield-halved"></i> CyberFort</span>
+
+        <!-- Set 2 (Duplicated for seamless continuous loop) -->
+        <span class="partner-tag"><i class="fa-solid fa-microchip"></i> Novastack</span>
+        <span class="partner-tag"><i class="fa-solid fa-layer-group"></i> Apex Dynamics</span>
+        <span class="partner-tag"><i class="fa-solid fa-atom"></i> Krypton Labs</span>
+        <span class="partner-tag"><i class="fa-solid fa-cloud"></i> Cognitive Cloud</span>
+        <span class="partner-tag"><i class="fa-solid fa-brain"></i> Zenith AI</span>
+        <span class="partner-tag"><i class="fa-solid fa-network-wired"></i> HyperLink Networks</span>
+        <span class="partner-tag"><i class="fa-solid fa-database"></i> DataSphere</span>
+        <span class="partner-tag"><i class="fa-solid fa-shield-halved"></i> CyberFort</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- COURSES SECTION -->
+  <section class="courses-section" id="courses">
+    <div class="container">
+      <div class="section-header">
+        <div class="pill-badge"><i class="fa-solid fa-graduation-cap"></i> Industry Curriculum</div>
+        <h2 class="section-title">Career Acceleration Programs</h2>
+        <p class="section-desc">Practical, real-world skill development with certified credentials and placement tracks.</p>
+        
+        <!-- Filter Tabs -->
+        <div class="category-tabs" id="categoryTabs">
+          <button class="tab-btn active" onclick="filterCourses('All')">All Programs</button>
+          <button class="tab-btn" onclick="filterCourses('Web Development')">Web Development</button>
+          <button class="tab-btn" onclick="filterCourses('Artificial Intelligence')">AI & Robotics</button>
+          <button class="tab-btn" onclick="filterCourses('Data Science')">Data Analytics</button>
+          <button class="tab-btn" onclick="filterCourses('Cloud & DevOps')">Cloud & DevOps</button>
+        </div>
+      </div>
+
+      <div class="courses-grid" id="coursesGrid">
+        <!-- Rendered via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- HACKATHON HERO SECTION -->
+  <section class="hackathons-section" id="hackathons">
+    <div class="glow-orb orb-3"></div>
+    <div class="container">
+      <div class="hackathon-banner">
+        <div class="hackathon-content">
+          <div class="pill-badge pill-accent"><i class="fa-solid fa-trophy"></i> Flagship Event</div>
+          <h2 class="banner-title">Hackathon Hero 2026</h2>
+          <p class="banner-subtitle">
+            Compete in our high-energy 48-hour global sprint. Build portfolio-defining products, collaborate with elite mentors, and pitch directly to tech executives for funding and hiring opportunities.
+          </p>
+
+          <div class="hackathon-stats-row">
+            <div class="h-stat">
+              <span class="h-val">₹2,50,000+</span>
+              <span class="h-lbl">Prize & Grants</span>
+            </div>
+            <div class="h-stat">
+              <span class="h-val">48 Hours</span>
+              <span class="h-lbl">Virtual Sprint</span>
+            </div>
+            <div class="h-stat">
+              <span class="h-val">3,400+</span>
+              <span class="h-lbl">Registered</span>
+            </div>
+          </div>
+
+          <div class="hackathon-actions">
+            <button class="btn btn-accent btn-lg" onclick="openHackathonModal('hackathon-hero-2026')">
+              <i class="fa-solid fa-bolt"></i> Register for Hackathon Hero
+            </button>
+            <a href="#faq" class="btn btn-outline btn-lg">Read Guidelines</a>
+          </div>
+        </div>
+
+        <div class="hackathon-side">
+          <div class="hackathon-card-spotlight">
+            <div class="spotlight-header">
+              <span class="badge-live">Open for Entries</span>
+              <span class="event-date"><i class="fa-regular fa-calendar"></i> Dec 12 - 14, 2026</span>
+            </div>
+            <h3 class="spotlight-title">Tracks & Challenges</h3>
+            <ul class="tracks-list">
+              <li><i class="fa-solid fa-check-circle"></i> AI Agents & Autonomous Workflows</li>
+              <li><i class="fa-solid fa-check-circle"></i> Scalable Microservices & FinTech</li>
+              <li><i class="fa-solid fa-check-circle"></i> Computer Vision & Autonomous Robotics</li>
+              <li><i class="fa-solid fa-check-circle"></i> Open Innovation & Social Impact</li>
+            </ul>
+            <div class="spotlight-footer">
+              <span>Verified Certificate of Participation + GitHub Showcase</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERNSHIP TRACK SECTION -->
+  <section class="internships-section" id="internships">
+    <div class="container">
+      <div class="section-header" style="margin-bottom: 24px;">
+        <div class="pill-badge"><i class="fa-solid fa-briefcase"></i> Direct Placements</div>
+        <h2 class="section-title">Performance-Based Internship Framework</h2>
+        <p class="section-desc">We bridge the gap between classroom theory and enterprise software engineering.</p>
+      </div>
+
+      <div class="timeline-steps">
+        <div class="step-card">
+          <div class="step-number">01</div>
+          <div class="step-icon"><i class="fa-solid fa-laptop-code"></i></div>
+          <h3 class="step-title">Master Curriculum</h3>
+          <p class="step-desc">Maintain >85% milestone completion across live sessions, git repos, and weekly graded challenges.</p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-number">02</div>
+          <div class="step-icon"><i class="fa-solid fa-code-pull-request"></i></div>
+          <h3 class="step-title">Capstone & Benchmark</h3>
+          <p class="step-desc">Deliver a production capstone project subjected to real peer reviews and system architecture defense.</p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-number">03</div>
+          <div class="step-icon"><i class="fa-solid fa-user-tie"></i></div>
+          <h3 class="step-title">Mock Interview Drill</h3>
+          <p class="step-desc">Engage in rigorous technical system design and live coding rounds coached by senior tech leads.</p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-number">04</div>
+          <div class="step-icon"><i class="fa-solid fa-award"></i></div>
+          <h3 class="step-title">Internship Placement</h3>
+          <p class="step-desc">Top candidates receive verified corporate appointments with stipends across our startup partner network.</p>
+        </div>
+      </div>
+
+      <div class="hiring-callout">
+        <div class="hiring-info">
+          <h3>Are you looking to hire vetted tech talent?</h3>
+          <p>Partner with Skyinten Technologies to recruit top-performing engineers trained on cutting-edge stacks.</p>
+        </div>
+        <button class="btn btn-primary" onclick="openContactWithSubject('Corporate Hiring Partnership')">Partner With Us</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES / WHY SKYINTEN -->
+  <section class="features-section" id="features">
+    <div class="container">
+      <div class="section-header" style="margin-bottom: 24px;">
+        <div class="pill-badge"><i class="fa-solid fa-star"></i> The Skyinten Advantage</div>
+        <h2 class="section-title">Engineered for Rapid Career Growth</h2>
+        <p class="section-desc">Everything you need to transform from a learner to an industry-ready contributor.</p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-box">
+          <div class="f-icon"><i class="fa-solid fa-infinity"></i></div>
+          <h4>Lifetime Access</h4>
+          <p>Revisit recorded classes, updated modules, and community project resources whenever you need a refresher.</p>
+        </div>
+
+        <div class="feature-box">
+          <div class="f-icon"><i class="fa-solid fa-comments"></i></div>
+          <h4>Live Doubt Clearing</h4>
+          <p>Direct 1-on-1 screenshare troubleshooting and interactive architecture sessions with senior industry engineers.</p>
+        </div>
+
+        <div class="feature-box">
+          <div class="f-icon"><i class="fa-solid fa-certificate"></i></div>
+          <h4>Verified Credentials</h4>
+          <p>Tamper-proof verifiable completion certificates with unique hashes you can proudly attach to your resume.</p>
+        </div>
+
+        <div class="feature-box">
+          <div class="f-icon"><i class="fa-solid fa-shield-check"></i></div>
+          <h4>7-Day Refund Guarantee</h4>
+          <p>Risk-free enrollment: if you complete under 25% of the course and aren't satisfied, claim a prompt refund.</p>
+        </div>
+
+        <div class="feature-box">
+          <div class="f-icon"><i class="fa-solid fa-code"></i></div>
+          <h4>Production Git Flow</h4>
+          <p>Build real GitHub commit streaks with pull request reviews, unit testing, and automated CI/CD deployments.</p>
+        </div>
+
+        <div class="feature-box">
+          <div class="f-icon"><i class="fa-solid fa-users-rays"></i></div>
+          <h4>Alumni Network</h4>
+          <p>Join private alumni channels where job referrals, open-source collaborations, and hackathon teams form daily.</p>
+        </div>
+
+        <div class="feature-box">
+          <div class="f-icon"><i class="fa-solid fa-laptop-code"></i></div>
+          <h4>Cloud Lab Simulators</h4>
+          <p>Pre-configured cloud computing environments with instant access to development tools and test datasets.</p>
+        </div>
+
+        <div class="feature-box">
+          <div class="f-icon"><i class="fa-solid fa-briefcase"></i></div>
+          <h4>Placement Matching</h4>
+          <p>Direct referral channels connecting standout learners to funded startups and enterprise hiring pipelines.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS SECTION -->
+  <section class="testimonials-section" id="testimonials">
+    <div class="container">
+      <div class="section-header">
+        <div class="pill-badge"><i class="fa-solid fa-heart"></i> Student Success</div>
+        <h2 class="section-title">What Our Alumni Say</h2>
+        <p class="section-desc">Real stories from engineers who leveled up their skills and landed their dream roles.</p>
+      </div>
+
+      <div class="testimonials-grid" id="testimonialsGrid">
+        <!-- Rendered via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ SECTION -->
+  <section class="faq-section" id="faq">
+    <div class="container">
+      <div class="section-header">
+        <div class="pill-badge"><i class="fa-solid fa-circle-question"></i> Answers</div>
+        <h2 class="section-title">Frequently Asked Questions</h2>
+        <p class="section-desc">Got questions? We're here to help you make an informed decision.</p>
+      </div>
+
+      <div class="faq-accordion" id="faqAccordion">
+        <!-- Rendered via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT US SECTION -->
+  <section class="contact-section" id="contact">
+    <div class="container">
+      <div class="contact-card">
+        <div class="contact-info-side">
+          <div class="pill-badge"><i class="fa-solid fa-headset"></i> Get In Touch</div>
+          <h2>Let's Accelerate Your Journey</h2>
+          <p>Have questions regarding enrollments, curriculum, payment options, or corporate hackathons? Send us a message.</p>
+
+          <div class="contact-details">
+            <div class="c-item">
+              <i class="fa-solid fa-envelope"></i>
+              <div>
+                <strong>Inquiries & Support</strong>
+                <p>support@skyinten.com / privacy@skyinten.com</p>
+              </div>
+            </div>
+            <div class="c-item">
+              <i class="fa-solid fa-building"></i>
+              <div>
+                <strong>Entity</strong>
+                <p>Skyinten Technologies Pvt. Ltd.</p>
+              </div>
+            </div>
+            <div class="c-item">
+              <i class="fa-solid fa-clock"></i>
+              <div>
+                <strong>Support Hours</strong>
+                <p>Mon - Sat: 9:00 AM - 7:00 PM IST</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-form-side">
+          <form id="contactForm" onsubmit="handleContactSubmit(event)">
+            <div class="form-group">
+              <label for="contactName">Your Full Name</label>
+              <input type="text" id="contactName" required placeholder="e.g. Rahul Sharma" class="form-input">
+            </div>
+            <div class="form-group">
+              <label for="contactEmail">Email Address</label>
+              <input type="email" id="contactEmail" required placeholder="name@example.com" class="form-input">
+            </div>
+            <div class="form-group">
+              <label for="contactSubject">Subject</label>
+              <select id="contactSubject" class="form-input">
+                <option value="Course Enrollment Query">Course Enrollment Query</option>
+                <option value="Hackathon Hero Participation">Hackathon Hero Participation</option>
+                <option value="Internship & Placement Inquiry">Internship & Placement Inquiry</option>
+                <option value="Corporate Hiring Partnership">Corporate Hiring Partnership</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="contactMessage">Message</label>
+              <textarea id="contactMessage" rows="4" required placeholder="How can our mentors help you?" class="form-input"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">
+              Send Message <i class="fa-solid fa-paper-plane"></i>
+            </button>
+            <div id="contactFeedback" class="form-feedback"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-container">
+      <div class="footer-col brand-col">
+        <a href="#" class="brand-logo">
+          <div class="logo-symbol"><i class="fa-solid fa-bolt"></i></div>
+          <span class="brand-name">SKY<span>INTEN</span></span>
+        </a>
+        <p class="footer-tagline">
+          Skyinten Technologies Pvt. Ltd. — The ultimate career accelerator for ambitious software developers and tech innovators.
+        </p>
+        <div class="social-links">
+          <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="#" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="#" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+          <a href="#" aria-label="Discord"><i class="fa-brands fa-discord"></i></a>
+          <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-col footer-accordion">
+        <h4 onclick="toggleFooterDropdown(this)">Programs <i class="fa-solid fa-chevron-down footer-arrow"></i></h4>
+        <ul>
+          <li><a href="#courses" onclick="filterCourses('Web Development')">Full-Stack Bootcamp</a></li>
+          <li><a href="#courses" onclick="filterCourses('Artificial Intelligence')">AI & Robotics</a></li>
+          <li><a href="#courses" onclick="filterCourses('Data Science')">Data Analytics & BI</a></li>
+          <li><a href="#courses" onclick="filterCourses('Cloud & DevOps')">Cloud Engineering</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col footer-accordion">
+        <h4 onclick="toggleFooterDropdown(this)">Community <i class="fa-solid fa-chevron-down footer-arrow"></i></h4>
+        <ul>
+          <li><a href="#hackathons">Hackathon Hero 2026</a></li>
+          <li><a href="#internships">Internship Pipeline</a></li>
+          <li><a href="#testimonials">Graduate Reviews</a></li>
+          <li><a href="#features">Alumni Network</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col footer-accordion">
+        <h4 onclick="toggleFooterDropdown(this)">Legal & Policies <i class="fa-solid fa-chevron-down footer-arrow"></i></h4>
+        <ul>
+          <li><a href="javascript:void(0)" onclick="openPolicyModal('refund')">Refund Policy (7 Days)</a></li>
+          <li><a href="javascript:void(0)" onclick="openPolicyModal('delivery')">Digital Delivery Terms</a></li>
+          <li><a href="javascript:void(0)" onclick="openPolicyModal('privacy')">Privacy Policy</a></li>
+          <li><a href="javascript:void(0)" onclick="openPolicyModal('terms')">Terms of Service</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container">
+        <p>&copy; 2026 Skyinten Technologies Pvt. Ltd. All rights reserved.</p>
+        <div class="footer-bottom-links">
+          <a href="javascript:void(0)" onclick="openPolicyModal('privacy')">Privacy Policy</a>
+          <a href="javascript:void(0)" onclick="openPolicyModal('terms')">Terms &amp; Conditions</a>
+          <a href="javascript:void(0)" onclick="openPolicyModal('delivery')">Shipping Policy</a>
+          <a href="javascript:void(0)" onclick="openPolicyModal('refund')">Cancellation &amp; Refunds</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODALS -->
+
+  <!-- LOGIN MODAL -->
+  <div class="modal-overlay" id="loginModal">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal('loginModal')">&times;</button>
+      <div class="modal-header">
+        <div class="logo-symbol small"><i class="fa-solid fa-bolt"></i></div>
+        <h3>Welcome Back</h3>
+        <p>Sign in to your Skyinten Student Dashboard</p>
+      </div>
+      <form id="loginForm" onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" id="loginEmail" required placeholder="you@domain.com" class="form-input">
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="loginPassword" required placeholder="Enter your password" class="form-input">
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Sign In</button>
+        <div id="loginFeedback" class="form-feedback"></div>
+      </form>
+      <div class="modal-footer">
+        Don't have an account? <a href="javascript:void(0)" onclick="switchModal('loginModal', 'registerModal')">Sign Up</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- REGISTER MODAL -->
+  <div class="modal-overlay" id="registerModal">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal('registerModal')">&times;</button>
+      <div class="modal-header">
+        <div class="logo-symbol small"><i class="fa-solid fa-bolt"></i></div>
+        <h3>Create Your Account</h3>
+        <p>Start learning with lifetime access & internship opportunities</p>
+      </div>
+      <form id="registerForm" onsubmit="handleRegister(event)">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" id="regName" required placeholder="Your full name" class="form-input">
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" id="regEmail" required placeholder="you@domain.com" class="form-input">
+        </div>
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" id="regPhone" placeholder="+91 98765 43210" class="form-input">
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="regPassword" required placeholder="Choose a secure password" class="form-input">
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Complete Registration</button>
+        <div id="registerFeedback" class="form-feedback"></div>
+      </form>
+      <div class="modal-footer">
+        Already have an account? <a href="javascript:void(0)" onclick="switchModal('registerModal', 'loginModal')">Sign In</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ENROLLMENT MODAL -->
+  <div class="modal-overlay" id="enrollModal">
+    <div class="modal-box enrollment-modal">
+      <button class="modal-close" onclick="closeModal('enrollModal')">&times;</button>
+      <div class="modal-header">
+        <span class="badge-fire">Instant Enrollment</span>
+        <h3 id="enrollCourseTitle">Course Title</h3>
+        <p id="enrollCourseDesc">Course description preview</p>
+      </div>
+
+      <div class="pricing-summary">
+        <div class="price-row">
+          <span>Program Tuition</span>
+          <span class="original-strike" id="enrollOriginalPrice">₹14,999</span>
+        </div>
+        <div class="price-row highlight">
+          <span>Early Bird Special Discount</span>
+          <span class="discount-pill" id="enrollDiscountTag">66% OFF</span>
+        </div>
+        <div class="price-row total">
+          <span>Payable Amount</span>
+          <span class="final-price" id="enrollPrice">₹4,999</span>
+        </div>
+      </div>
+
+      <div class="enroll-perks">
+        <div class="perk-item"><i class="fa-solid fa-circle-check"></i> Lifetime Digital Dashboard Access</div>
+        <div class="perk-item"><i class="fa-solid fa-circle-check"></i> 7-Day Money-Back Guarantee (<25% usage)</div>
+        <div class="perk-item"><i class="fa-solid fa-circle-check"></i> Verified Digital Certificate</div>
+        <div class="perk-item"><i class="fa-solid fa-circle-check"></i> Performance-Based Internship Fast-Track</div>
+      </div>
+
+      <form id="enrollForm" onsubmit="handleEnrollSubmit(event)">
+        <input type="hidden" id="enrollCourseId">
+        <div class="form-group">
+          <label>Student Full Name</label>
+          <input type="text" id="enrollName" required placeholder="Full Name" class="form-input">
+        </div>
+        <div class="form-group">
+          <label>Registered Email</label>
+          <input type="email" id="enrollEmail" required placeholder="Email address" class="form-input">
+        </div>
+        <button type="submit" class="btn btn-primary btn-block btn-lg">
+          <i class="fa-solid fa-lock"></i> Confirm Enrollment & Unlock Dashboard
+        </button>
+        <div id="enrollFeedback" class="form-feedback"></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- HACKATHON REGISTRATION MODAL -->
+  <div class="modal-overlay" id="hackathonModal">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal('hackathonModal')">&times;</button>
+      <div class="modal-header">
+        <span class="badge-live"><i class="fa-solid fa-trophy"></i> Official Hackathon Entry</span>
+        <h3 id="hackathonModalTitle">Hackathon Hero 2026</h3>
+        <p>Register solo or as a team to build and compete</p>
+      </div>
+      <form id="hackathonForm" onsubmit="handleHackathonSubmit(event)">
+        <input type="hidden" id="hackathonModalId" value="hackathon-hero-2026">
+        <div class="form-group">
+          <label>Leader / Participant Name</label>
+          <input type="text" id="hackName" required placeholder="Your full name" class="form-input">
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" id="hackEmail" required placeholder="you@domain.com" class="form-input">
+        </div>
+        <div class="form-group">
+          <label>Phone / WhatsApp</label>
+          <input type="tel" id="hackPhone" placeholder="+91 98765 43210" class="form-input">
+        </div>
+        <div class="form-group">
+          <label>Challenge Track</label>
+          <select id="hackTrack" class="form-input">
+            <option value="AI Agents & Autonomous Workflows">AI Agents & Autonomous Workflows</option>
+            <option value="Scalable Microservices & FinTech">Scalable Microservices & FinTech</option>
+            <option value="Computer Vision & Autonomous Robotics">Computer Vision & Autonomous Robotics</option>
+            <option value="Open Innovation">Open Innovation</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Team Name (Leave empty if Solo)</label>
+          <input type="text" id="hackTeam" placeholder="e.g. ByteCraft Pioneers" class="form-input">
+        </div>
+        <button type="submit" class="btn btn-accent btn-block btn-lg">Complete Registration</button>
+        <div id="hackFeedback" class="form-feedback"></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- STUDENT DASHBOARD MODAL -->
+  <div class="modal-overlay" id="dashboardModal">
+    <div class="modal-box modal-lg">
+      <button class="modal-close" onclick="closeModal('dashboardModal')">&times;</button>
+      <div class="dashboard-header">
+        <div class="user-info">
+          <div class="avatar"><i class="fa-solid fa-user-graduate"></i></div>
+          <div>
+            <h3 id="dashUserName">Student Name</h3>
+            <p id="dashUserEmail">student@skyinten.com</p>
+          </div>
+        </div>
+        <div class="dash-badges">
+          <span class="badge-fire"><i class="fa-solid fa-shield"></i> Active Learner</span>
+        </div>
+      </div>
+
+      <div class="dashboard-tabs">
+        <button class="dash-tab active" onclick="switchDashTab('tabEnrollments')">Enrolled Courses</button>
+        <button class="dash-tab" onclick="switchDashTab('tabHackathons')">Hackathon Status</button>
+        <button class="dash-tab" onclick="switchDashTab('tabInternship')">Internship Benchmarks</button>
+      </div>
+
+      <div class="dash-content-body">
+        <div id="tabEnrollments" class="dash-tab-pane active">
+          <div id="dashEnrollmentsList" class="dash-list">
+            <!-- Rendered in JS -->
+          </div>
+        </div>
+
+        <div id="tabHackathons" class="dash-tab-pane">
+          <div id="dashHackathonsList" class="dash-list">
+            <!-- Rendered in JS -->
+          </div>
+        </div>
+
+        <div id="tabInternship" class="dash-tab-pane">
+          <div class="internship-eval-card">
+            <h4>Internship Readiness Score: <span class="score-highlight">88%</span></h4>
+            <p>You have met the baseline criteria for referral to partner companies.</p>
+            <div class="progress-bar-container">
+              <div class="progress-bar-fill" style="width: 88%;"></div>
+            </div>
+            <div class="checklist-items">
+              <div class="check-row"><i class="fa-solid fa-check text-success"></i> Module Attendance (>85%)</div>
+              <div class="check-row"><i class="fa-solid fa-check text-success"></i> Capstone Code Review Passed</div>
+              <div class="check-row"><i class="fa-solid fa-clock text-warning"></i> Final Technical Interview Scheduling</div>
+            </div>
+            <button class="btn btn-primary" onclick="alert('Interview slot request sent to placement coordinator!')">Request Interview Slot</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- POLICY MODAL -->
+  <div class="modal-overlay" id="policyModal">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal('policyModal')">&times;</button>
+      <h3 id="policyModalTitle">Policy Title</h3>
+      <div id="policyModalContent" class="policy-content">
+        <!-- Content inserted dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- SCRIPTS -->
+  <script src="js/app.js"></script>
+</body>
+</html>

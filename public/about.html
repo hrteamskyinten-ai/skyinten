@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us | Skyinten Technologies Pvt. Ltd.</title>
+  <meta name="description" content="About Skyinten Technologies - Mission, leadership, mentorship, and vision for tech education.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="bg-dark text-light">
+
+  <!-- TOP ANNOUNCEMENT BAR -->
+  <div class="announcement-bar">
+    <div class="container announcement-container">
+      <div class="announcement-content">
+        <span class="badge-fire"><i class="fa-solid fa-fire"></i> Live</span>
+        <span class="announcement-msg"><strong>Hackathon Hero 2026</strong> is live! Win ₹2.5L+ prizes & placements.</span>
+        <a href="/hackathons" class="announcement-link">Register Now <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAVIGATION BAR -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="/" class="brand-logo">
+        <div class="logo-symbol"><i class="fa-solid fa-bolt"></i></div>
+        <span class="brand-name">SKY<span>INTEN</span></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="/" class="nav-item">Home</a>
+        <a href="/courses" class="nav-item">Courses</a>
+        <a href="/hackathons" class="nav-item">Hackathons</a>
+        <a href="/internships" class="nav-item">Internships</a>
+        <a href="/about" class="nav-item active" style="color: #fff; font-weight: 700;">About Us</a>
+        <a href="/contact" class="nav-item">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div id="authActionsLoggedOut" class="auth-buttons">
+          <button class="btn btn-outline" onclick="openModal('loginModal')">Sign In</button>
+          <button class="btn btn-primary" onclick="openModal('registerModal')">Get Started</button>
+        </div>
+        <div id="authActionsLoggedIn" class="auth-buttons" style="display: none;">
+          <a href="/dashboard" class="btn btn-outline"><i class="fa-solid fa-user-circle"></i> <span id="navUserName">Dashboard</span></a>
+          <button class="btn btn-ghost" onclick="logout()"><i class="fa-solid fa-right-from-bracket"></i></button>
+        </div>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle Navigation">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- PAGE HERO -->
+  <section class="courses-hero-section">
+    <!-- SVG Technical Grid / Blueprint Background -->
+    <div class="hero-art-bg">
+      <svg class="hero-svg-canvas" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+        <defs>
+          <pattern id="aboutGridPattern" width="48" height="48" patternUnits="userSpaceOnUse">
+            <path d="M 48 0 L 0 0 0 48" fill="none" stroke="rgba(2, 132, 199, 0.07)" stroke-width="1" />
+            <circle cx="0" cy="0" r="1.5" fill="rgba(2, 132, 199, 0.2)" />
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#aboutGridPattern)" />
+      </svg>
+    </div>
+
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+
+    <div class="container courses-hero-container">
+      <div class="courses-hero-content">
+        <div class="pill-badge"><i class="fa-solid fa-building"></i> Skyinten Technologies Pvt. Ltd.</div>
+        <h1 class="courses-hero-title">
+          Bridging Academia & <span class="gradient-text">Enterprise Tech</span>
+        </h1>
+        <p class="courses-hero-subtitle">
+          Skyinten was founded on a simple conviction: conventional education is too slow for the pace of modern software engineering. We provide the crucible where learners build real products, collaborate with mentors, and land meaningful tech careers.
+        </p>
+
+        <div class="hero-cta-group" style="margin-bottom: 0;">
+          <a href="/courses" class="btn btn-primary btn-sm">Explore Programs <i class="fa-solid fa-arrow-right"></i></a>
+          <a href="/contact" class="btn btn-secondary btn-sm"><i class="fa-solid fa-envelope"></i> Contact Us</a>
+        </div>
+      </div>
+
+      <!-- Right Side Company Impact Card -->
+      <div class="courses-hero-sidebar">
+        <div class="courses-stats-card">
+          <div class="c-stats-header">
+            <div class="status-indicator">
+              <span class="status-dot"></span> Impact & Scale 2026
+            </div>
+            <span class="c-badge-pill">Pvt. Ltd.</span>
+          </div>
+
+          <div class="c-stats-grid">
+            <div class="c-stat-box">
+              <span class="c-stat-num">15k+</span>
+              <span class="c-stat-lbl">Learners</span>
+            </div>
+            <div class="c-stat-box">
+              <span class="c-stat-num">94%</span>
+              <span class="c-stat-lbl">Placement</span>
+            </div>
+            <div class="c-stat-box">
+              <span class="c-stat-num">120+</span>
+              <span class="c-stat-lbl">Teams</span>
+            </div>
+            <div class="c-stat-box">
+              <span class="c-stat-num">100+</span>
+              <span class="c-stat-lbl">Startups</span>
+            </div>
+          </div>
+
+          <div class="c-feature-list">
+            <div class="c-feature-item">
+              <i class="fa-solid fa-circle-check"></i>
+              <span>Industry-vetted curriculum & live code reviews</span>
+            </div>
+            <div class="c-feature-item">
+              <i class="fa-solid fa-circle-check"></i>
+              <span>Transparent 7-day satisfaction & refund policy</span>
+            </div>
+            <div class="c-feature-item">
+              <i class="fa-solid fa-circle-check"></i>
+              <span>Direct hiring network across India & beyond</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MISSION & STATS -->
+  <section class="features-section">
+    <div class="container">
+      <div class="section-header">
+        <div class="pill-badge"><i class="fa-solid fa-compass"></i> Our Core Philosophy</div>
+        <h2 class="section-title">The Three Pillars of Skyinten</h2>
+        <p class="section-desc">Designed to maximize engineer competence and output quality.</p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-box">
+          <div class="f-icon"><i class="fa-solid fa-keyboard"></i></div>
+          <h4>1. Production Code First</h4>
+          <p>No synthetic toy problems. Every line written in our programs mirrors production standards, complete with git branching, linting, tests, and CI/CD.</p>
+        </div>
+
+        <div class="feature-box">
+          <div class="f-icon"><i class="fa-solid fa-people-arrows"></i></div>
+          <h4>2. Senior Practitioner Mentorship</h4>
+          <p>You learn directly from engineers who design real systems every day, receiving constructive feedback on architecture, scalability, and code hygiene.</p>
+        </div>
+
+        <div class="feature-box">
+          <div class="f-icon"><i class="fa-solid fa-rocket"></i></div>
+          <h4>3. Direct Performance Pathways</h4>
+          <p>We eliminate resume black holes by proving your skill directly through code benchmarks, hackathon sprints, and direct internship matching.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LEGAL INFORMATION -->
+  <section class="features-section" style="background: #f8fafc; border-top: 1px solid var(--border-color);">
+    <div class="container">
+      <div class="section-header">
+        <div class="pill-badge"><i class="fa-solid fa-file-shield"></i> Corporate Governance</div>
+        <h2 class="section-title">Company Information & Registered Address</h2>
+        <p class="section-desc">Skyinten Technologies Private Limited — transparent operations, verified credentials, and student-first policies.</p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-box">
+          <div class="f-icon"><i class="fa-solid fa-building-shield"></i></div>
+          <h4>Corporate Identity</h4>
+          <p><strong>Skyinten Technologies Pvt. Ltd.</strong> — Registered Tech EdTech & Digital Career Solutions Provider.</p>
+        </div>
+
+        <div class="feature-box">
+          <div class="f-icon"><i class="fa-solid fa-envelope-open-text"></i></div>
+          <h4>Corporate Inquiries</h4>
+          <p>Official communications via <strong>contact@skyinten.com</strong> and data privacy at <strong>privacy@skyinten.com</strong>.</p>
+        </div>
+
+        <div class="feature-box">
+          <div class="f-icon"><i class="fa-solid fa-headset"></i></div>
+          <h4>Support Desk</h4>
+          <p>Available <strong>Mon – Sat, 9:00 AM – 7:00 PM IST</strong> via the online student dashboard ticket system.</p>
+        </div>
+
+        <div class="feature-box">
+          <div class="f-icon"><i class="fa-solid fa-scale-balanced"></i></div>
+          <h4>Fair Terms & Guarantees</h4>
+          <p>Transparent 7-day refund guarantee (&lt;25% usage), instant digital delivery, and tamper-proof certificates.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-container">
+      <div class="footer-col brand-col">
+        <a href="/" class="brand-logo">
+          <div class="logo-symbol"><i class="fa-solid fa-bolt"></i></div>
+          <span class="brand-name">SKY<span>INTEN</span></span>
+        </a>
+        <p class="footer-tagline">Skyinten Technologies Pvt. Ltd. — The ultimate career accelerator for ambitious software developers.</p>
+      </div>
+      <div class="footer-col footer-accordion">
+        <h4 onclick="toggleFooterDropdown(this)">Navigation <i class="fa-solid fa-chevron-down footer-arrow"></i></h4>
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/courses">All Courses</a></li>
+          <li><a href="/hackathons">Hackathon Hero 2026</a></li>
+          <li><a href="/internships">Internship Framework</a></li>
+        </ul>
+      </div>
+      <div class="footer-col footer-accordion">
+        <h4 onclick="toggleFooterDropdown(this)">Company <i class="fa-solid fa-chevron-down footer-arrow"></i></h4>
+        <ul>
+          <li><a href="/about">About Skyinten</a></li>
+          <li><a href="/contact">Contact Support</a></li>
+          <li><a href="/dashboard">Student Portal</a></li>
+        </ul>
+      </div>
+      <div class="footer-col footer-accordion">
+        <h4 onclick="toggleFooterDropdown(this)">Policies <i class="fa-solid fa-chevron-down footer-arrow"></i></h4>
+        <ul>
+          <li><a href="javascript:void(0)" onclick="openPolicyModal('refund')">7-Day Refund Policy</a></li>
+          <li><a href="javascript:void(0)" onclick="openPolicyModal('delivery')">Digital Delivery Terms</a></li>
+          <li><a href="javascript:void(0)" onclick="openPolicyModal('privacy')">Privacy Policy</a></li>
+          <li><a href="javascript:void(0)" onclick="openPolicyModal('terms')">Terms of Service</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        <p>&copy; 2026 Skyinten Technologies Pvt. Ltd. All rights reserved.</p>
+        <div class="footer-bottom-links">
+          <a href="javascript:void(0)" onclick="openPolicyModal('privacy')">Privacy Policy</a>
+          <a href="javascript:void(0)" onclick="openPolicyModal('terms')">Terms &amp; Conditions</a>
+          <a href="javascript:void(0)" onclick="openPolicyModal('delivery')">Shipping Policy</a>
+          <a href="javascript:void(0)" onclick="openPolicyModal('refund')">Cancellation &amp; Refunds</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

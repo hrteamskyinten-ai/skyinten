@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hackathon Hero 2026 | Skyinten Technologies</title>
+  <meta name="description" content="Register for Hackathon Hero 2026. 48-hour global sprint, ₹2,50,000+ prize pool, corporate recruitment tracks.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="bg-dark text-light">
+
+  <!-- TOP ANNOUNCEMENT BAR -->
+  <div class="announcement-bar">
+    <div class="container announcement-container">
+      <div class="announcement-content">
+        <span class="badge-fire"><i class="fa-solid fa-fire"></i> Live Registration</span>
+        <span class="announcement-msg">Slots filling fast for <strong>Hackathon Hero 2026</strong>. 3,420+ developers registered.</span>
+        <a href="#registerSection" class="announcement-link">Claim Your Spot <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAVIGATION BAR -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="/" class="brand-logo">
+        <div class="logo-symbol"><i class="fa-solid fa-bolt"></i></div>
+        <span class="brand-name">SKY<span>INTEN</span></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="/" class="nav-item">Home</a>
+        <a href="/courses" class="nav-item">Courses</a>
+        <a href="/hackathons" class="nav-item active" style="color: #fff; font-weight: 700;">Hackathons</a>
+        <a href="/internships" class="nav-item">Internships</a>
+        <a href="/about" class="nav-item">About Us</a>
+        <a href="/contact" class="nav-item">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div id="authActionsLoggedOut" class="auth-buttons">
+          <button class="btn btn-outline" onclick="openModal('loginModal')">Sign In</button>
+          <button class="btn btn-primary" onclick="openModal('registerModal')">Get Started</button>
+        </div>
+        <div id="authActionsLoggedIn" class="auth-buttons" style="display: none;">
+          <a href="/dashboard" class="btn btn-outline"><i class="fa-solid fa-user-circle"></i> <span id="navUserName">Dashboard</span></a>
+          <button class="btn btn-ghost" onclick="logout()"><i class="fa-solid fa-right-from-bracket"></i></button>
+        </div>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle Navigation">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HACKATHON HERO BANNER -->
+  <section class="hackathons-hero-section">
+    <!-- SVG Technical Circuit / Network Blueprint -->
+    <div class="hero-art-bg">
+      <svg class="hero-svg-canvas" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+        <defs>
+          <pattern id="hackPattern" width="48" height="48" patternUnits="userSpaceOnUse">
+            <path d="M 48 0 L 0 0 0 48" fill="none" stroke="rgba(249, 115, 22, 0.08)" stroke-width="1" />
+            <circle cx="0" cy="0" r="1.5" fill="rgba(249, 115, 22, 0.22)" />
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#hackPattern)" />
+      </svg>
+    </div>
+
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-3"></div>
+
+    <div class="container hackathons-hero-container">
+      <div class="hackathons-hero-content">
+        <div class="pill-badge pill-accent"><i class="fa-solid fa-trophy"></i> Global 48-Hour Sprint</div>
+        <h1 class="hackathons-hero-title">
+          Hackathon Hero <span class="gradient-text-orange">2026</span>
+        </h1>
+        <p class="hackathons-hero-subtitle">
+          Code, innovate, and solve real enterprise challenges with thousands of top engineers across India and beyond. Evaluated directly by startup founders, VPs of Engineering, and chief architects.
+        </p>
+
+        <!-- CTA Action Buttons -->
+        <div class="hackathons-hero-actions">
+          <a href="#registerSection" class="btn btn-accent btn-md">
+            <i class="fa-solid fa-bolt"></i> Register for Free
+          </a>
+          <a href="#tracksSection" class="btn btn-outline btn-md">
+            <i class="fa-solid fa-layer-group"></i> Explore Tracks
+          </a>
+        </div>
+
+        <!-- 4-Stat Metric Row -->
+        <div class="hackathon-stats-row">
+          <div class="h-stat">
+            <span class="h-val">₹2,50,000</span>
+            <span class="h-lbl">Prize & Grants</span>
+          </div>
+          <div class="h-stat">
+            <span class="h-val">48 Hours</span>
+            <span class="h-lbl">Sprint Duration</span>
+          </div>
+          <div class="h-stat">
+            <span class="h-val">100+</span>
+            <span class="h-lbl">Hiring Pipelines</span>
+          </div>
+          <div class="h-stat">
+            <span class="h-val">Dec 12-14</span>
+            <span class="h-lbl">Event Window</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Side Live Tournament Spotlight Card -->
+      <div class="hackathons-hero-sidebar">
+        <div class="hackathon-card-spotlight">
+          <div class="spotlight-header">
+            <div class="status-indicator">
+              <span class="status-dot-orange"></span> 3,420+ Hackers Registered
+            </div>
+            <span class="badge-live">Open for Entries</span>
+          </div>
+
+          <h3 class="spotlight-title"><i class="fa-regular fa-calendar-check"></i> Dec 12 – 14, 2026</h3>
+          <p style="font-size: 0.84rem; color: #cbd5e1; margin-bottom: 16px;">
+            100% Virtual • Solo or Squads (Up to 4 members)
+          </p>
+
+          <ul class="tracks-list">
+            <li><i class="fa-solid fa-check-circle" style="color: #fb923c;"></i> Track 01: Autonomous AI & Agentic Systems</li>
+            <li><i class="fa-solid fa-check-circle" style="color: #fb923c;"></i> Track 02: High-Throughput Web & FinTech</li>
+            <li><i class="fa-solid fa-check-circle" style="color: #fb923c;"></i> Track 03: Computer Vision & Robotics</li>
+            <li><i class="fa-solid fa-check-circle" style="color: #fb923c;"></i> Track 04: Open Source & Infrastructure</li>
+          </ul>
+
+          <div class="spotlight-footer">
+            <span style="font-size: 0.8rem; color: #94a3b8;"><i class="fa-solid fa-shield-halved text-accent"></i> Verified Certificate of Participation + GitHub Showcase</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRACKS SECTION -->
+  <section class="features-section" id="tracksSection">
+    <div class="container">
+      <div class="section-header">
+        <div class="pill-badge"><i class="fa-solid fa-layer-group"></i> Competition Tracks</div>
+        <h2 class="section-title">Select Your Innovation Arena</h2>
+        <p class="section-desc">Projects will be evaluated on technical execution, real-world utility, and code architecture.</p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-box">
+          <div class="f-icon"><i class="fa-solid fa-brain"></i></div>
+          <h4>Track 01: Autonomous AI & Agentic Systems</h4>
+          <p>Develop multi-agent frameworks, tool-calling systems, and multimodal perception workflows that replace manual administrative toil.</p>
+        </div>
+
+        <div class="feature-box">
+          <div class="f-icon"><i class="fa-solid fa-server"></i></div>
+          <h4>Track 02: High-Throughput Web & FinTech</h4>
+          <p>Architect ultra-fast microservices, distributed transaction processing systems, real-time analytics engines, or financial gateways.</p>
+        </div>
+
+        <div class="feature-box">
+          <div class="f-icon"><i class="fa-solid fa-robot"></i></div>
+          <h4>Track 03: Computer Vision & Robotics</h4>
+          <p>Implement SLAM navigation algorithms, object tracking pipelines, automated inspection tools, or simulated robotic controllers.</p>
+        </div>
+
+        <div class="feature-box">
+          <div class="f-icon"><i class="fa-solid fa-network-wired"></i></div>
+          <h4>Track 04: Open Source & Infrastructure</h4>
+          <p>Build developer productivity tools, CI/CD observability solutions, or novel open-source libraries that empower the community.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REGISTRATION SECTION -->
+  <section class="contact-section" id="registerSection">
+    <div class="container">
+      <div class="contact-card">
+        <div class="contact-info-side">
+          <div class="pill-badge pill-accent"><i class="fa-solid fa-bolt"></i> Free Registration</div>
+          <h2>Register for Hackathon Hero</h2>
+          <p>Enter as a solo hacker or form a squad up to 4 members. You will receive an immediate Discord access key and starter resources.</p>
+          <div class="contact-details">
+            <div class="c-item"><i class="fa-solid fa-calendar"></i><div><strong>Event Window</strong><p>Dec 12, 10:00 AM – Dec 14, 10:00 AM IST</p></div></div>
+            <div class="c-item"><i class="fa-solid fa-globe"></i><div><strong>Format</strong><p>100% Virtual with Live Keynotes</p></div></div>
+            <div class="c-item"><i class="fa-solid fa-award"></i><div><strong>Perks for All Completers</strong><p>Verified GitHub Badge, Swag Pack, and Recruiter Pool Listing</p></div></div>
+          </div>
+        </div>
+
+        <div class="contact-form-side">
+          <form id="hackathonPageForm" onsubmit="handleHackathonSubmitDirect(event)">
+            <input type="hidden" id="hackId" value="hackathon-hero-2026">
+            <div class="form-group"><label>Lead Developer Name</label><input type="text" id="hackLeadName" required class="form-input" placeholder="Your name"></div>
+            <div class="form-group"><label>Registered Email</label><input type="email" id="hackLeadEmail" required class="form-input" placeholder="you@domain.com"></div>
+            <div class="form-group"><label>Phone / WhatsApp</label><input type="tel" id="hackLeadPhone" class="form-input" placeholder="+91 98765 43210"></div>
+            <div class="form-group"><label>Selected Track</label>
+              <select id="hackLeadTrack" class="form-input">
+                <option value="Autonomous AI & Agentic Systems">Autonomous AI & Agentic Systems</option>
+                <option value="High-Throughput Web & FinTech">High-Throughput Web & FinTech</option>
+                <option value="Computer Vision & Robotics">Computer Vision & Robotics</option>
+                <option value="Open Source & Infrastructure">Open Source & Infrastructure</option>
+              </select>
+            </div>
+            <div class="form-group"><label>Team Name (Optional)</label><input type="text" id="hackLeadTeam" class="form-input" placeholder="e.g. Apex Pioneers"></div>
+            <button type="submit" class="btn btn-accent btn-block btn-lg"><i class="fa-solid fa-trophy"></i> Secure Your Hackathon Ticket</button>
+            <div id="hackPageFeedback" class="form-feedback"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-container">
+      <div class="footer-col brand-col">
+        <a href="/" class="brand-logo">
+          <div class="logo-symbol"><i class="fa-solid fa-bolt"></i></div>
+          <span class="brand-name">SKY<span>INTEN</span></span>
+        </a>
+        <p class="footer-tagline">Skyinten Technologies Pvt. Ltd. — The ultimate career accelerator for ambitious software developers.</p>
+      </div>
+      <div class="footer-col footer-accordion">
+        <h4 onclick="toggleFooterDropdown(this)">Navigation <i class="fa-solid fa-chevron-down footer-arrow"></i></h4>
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/courses">All Courses</a></li>
+          <li><a href="/hackathons">Hackathon Hero 2026</a></li>
+          <li><a href="/internships">Internship Framework</a></li>
+        </ul>
+      </div>
+      <div class="footer-col footer-accordion">
+        <h4 onclick="toggleFooterDropdown(this)">Company <i class="fa-solid fa-chevron-down footer-arrow"></i></h4>
+        <ul>
+          <li><a href="/about">About Skyinten</a></li>
+          <li><a href="/contact">Contact Support</a></li>
+          <li><a href="/dashboard">Student Portal</a></li>
+        </ul>
+      </div>
+      <div class="footer-col footer-accordion">
+        <h4 onclick="toggleFooterDropdown(this)">Policies <i class="fa-solid fa-chevron-down footer-arrow"></i></h4>
+        <ul>
+          <li><a href="javascript:void(0)" onclick="openPolicyModal('refund')">7-Day Refund Policy</a></li>
+          <li><a href="javascript:void(0)" onclick="openPolicyModal('delivery')">Digital Delivery Terms</a></li>
+          <li><a href="javascript:void(0)" onclick="openPolicyModal('privacy')">Privacy Policy</a></li>
+          <li><a href="javascript:void(0)" onclick="openPolicyModal('terms')">Terms of Service</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        <p>&copy; 2026 Skyinten Technologies Pvt. Ltd. All rights reserved.</p>
+        <div class="footer-bottom-links">
+          <a href="javascript:void(0)" onclick="openPolicyModal('privacy')">Privacy Policy</a>
+          <a href="javascript:void(0)" onclick="openPolicyModal('terms')">Terms &amp; Conditions</a>
+          <a href="javascript:void(0)" onclick="openPolicyModal('delivery')">Shipping Policy</a>
+          <a href="javascript:void(0)" onclick="openPolicyModal('refund')">Cancellation &amp; Refunds</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script>
+    async function handleHackathonSubmitDirect(e) {
+      e.preventDefault();
+      const hackathonId = document.getElementById('hackId').value;
+      const name = document.getElementById('hackLeadName').value.trim();
+      const email = document.getElementById('hackLeadEmail').value.trim();
+      const phone = document.getElementById('hackLeadPhone').value.trim();
+      const track = document.getElementById('hackLeadTrack').value;
+      const teamName = document.getElementById('hackLeadTeam').value.trim();
+      const feedback = document.getElementById('hackPageFeedback');
+
+      feedback.textContent = 'Registering your spot...';
+      feedback.className = 'form-feedback';
+
+      try {
+        const res = await fetch('/api/hackathon/register', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ hackathonId, name, email, phone, track, teamName })
+        });
+        const data = await res.json();
+        if (data.success) {
+          feedback.textContent = data.message;
+          feedback.className = 'form-feedback success';
+          document.getElementById('hackathonPageForm').reset();
+        } else {
+          feedback.textContent = data.message;
+          feedback.className = 'form-feedback error';
+        }
+      } catch (err) {
+        feedback.textContent = 'Error processing registration.';
+        feedback.className = 'form-feedback error';
+      }
+    }
+  </script>
+</body>
+</html>
