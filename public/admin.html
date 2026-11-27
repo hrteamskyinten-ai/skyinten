@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Super Admin Dashboard | Skyinten Technologies</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    body { background: #0f0f11; color: #f8fafc; margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; }
+    .dash-topbar { background: #0b1120; border-bottom: 1px solid #1e293b; padding: 12px 24px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; }
+    .dash-topbar .brand-name { color: #fff; }
+    .dash-nav { display: flex; gap: 22px; }
+    .dash-nav a { color: #cbd5e1; font-size: 0.92rem; font-weight: 600; text-decoration: none; }
+    .dash-nav a:hover { color: #fff; }
+    .avatar-circle { width: 36px; height: 36px; border-radius: 50%; background: #fff; color: #0f172a; font-weight: 800; display: flex; align-items: center; justify-content: center; font-size: 0.95rem; }
+    .dash-layout { display: grid; grid-template-columns: 220px 1fr; min-height: calc(100vh - 61px); }
+    .dash-sidebar { background: #18181b; border-right: 1px solid #27272a; padding: 24px 0; display: flex; flex-direction: column; justify-content: space-between; }
+    .side-item { display: flex; align-items: center; gap: 10px; padding: 12px 22px; color: #d4d4d8; font-size: 0.92rem; font-weight: 600; cursor: pointer; border: none; background: none; width: 100%; text-align: left; transition: 0.2s; }
+    .side-item:hover { color: #fff; background: rgba(255,255,255,0.05); }
+    .side-item.active { background: #ffffff; color: #0f172a; font-weight: 700; }
+    .dash-main { padding: 28px 32px; background: #0f0f11; }
+    .welcome-banner { background: linear-gradient(135deg, #ede9fe 0%, #f3e8ff 100%); border-radius: 14px; padding: 28px 32px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; color: #1e1b4b; }
+    .welcome-banner h1 { color: #7c3aed; font-size: 1.65rem; margin-bottom: 8px; }
+    .welcome-banner p { color: #4c1d95; font-size: 0.92rem; margin-bottom: 16px; max-width: 480px; }
+    .btn-purple { background: #8b5cf6; color: #fff; border: none; padding: 10px 20px; border-radius: 8px; font-weight: 700; cursor: pointer; text-decoration: none; display: inline-block; }
+    .btn-purple:hover { background: #7c3aed; }
+    .perf-card { background: #1c1c1e; border: 1px solid #27272a; border-radius: 14px; padding: 28px; display: grid; grid-template-columns: 280px 1fr; gap: 28px; align-items: center; }
+    .perf-ring-wrap { text-align: center; border-right: 1px solid #27272a; padding-right: 24px; }
+    .perf-ring { width: 130px; height: 130px; border-radius: 50%; border: 10px solid #e2e8f0; border-top-color: #22c55e; margin: 16px auto 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .perf-ring strong { font-size: 1.6rem; color: #22c55e; }
+    .perf-ring span { font-size: 0.75rem; color: #94a3b8; }
+    .perf-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+    .perf-item { display: flex; align-items: center; gap: 14px; }
+    .perf-icon { width: 40px; height: 40px; border-radius: 10px; background: rgba(34, 197, 94, 0.15); color: #22c55e; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; }
+    .perf-label { font-size: 0.82rem; color: #a1a1aa; }
+    .perf-val { font-size: 1.05rem; font-weight: 700; color: #fff; }
+    .a-pane { display: none; }
+    .a-pane.active { display: block; }
+    .dark-panel { background: #1c1c1e; border: 1px solid #27272a; border-radius: 14px; padding: 24px; }
+    .table-wrap { overflow-x: auto; }
+    table.admin-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; color: #e4e4e7; }
+    table.admin-table th, table.admin-table td { padding: 12px 10px; text-align: left; border-bottom: 1px solid #27272a; }
+    table.admin-table th { background: #18181b; color: #a1a1aa; font-weight: 700; }
+    .btn-xs { padding: 5px 10px; font-size: 0.76rem; border-radius: 6px; cursor: pointer; }
+    @media (max-width: 768px) {
+      .dash-nav { display: none; }
+      .dash-layout { grid-template-columns: 1fr; }
+      .dash-sidebar { flex-direction: row; overflow-x: auto; padding: 8px; border-right: none; border-bottom: 1px solid #27272a; }
+      .side-item { white-space: nowrap; padding: 8px 14px; font-size: 0.82rem; }
+      .perf-card { grid-template-columns: 1fr; }
+      .perf-ring-wrap { border-right: none; border-bottom: 1px solid #27272a; padding-right: 0; padding-bottom: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="dash-topbar">
+    <a href="/" class="brand-logo" style="text-decoration:none;">
+      <div class="logo-symbol"><i class="fa-solid fa-bolt"></i></div>
+      <span class="brand-name">SKY<span>INTEN</span></span>
+    </a>
+    <nav class="dash-nav">
+      <a href="/">Home</a>
+      <a href="/about">About</a>
+      <a href="/courses">Courses</a>
+      <a href="/hackathons">Hackathons</a>
+      <a href="/dashboard">Student Panel</a>
+    </nav>
+    <div class="avatar-circle">A</div>
+  </header>
+
+  <!-- Super Admin Login -->
+  <div id="adminLoginBox" style="max-width: 440px; margin: 60px auto; padding: 28px; background: #1c1c1e; border: 1px solid #27272a; border-radius: 14px;">
+    <h2 style="color:#fff; margin-bottom:6px; text-align:center;">Super Admin Sign In</h2>
+    <p style="color:#a1a1aa; font-size:0.88rem; text-align:center; margin-bottom:18px;">Manage all hackathons, students, and certificates.</p>
+    <div style="background:rgba(139,92,246,0.15); border:1px solid rgba(139,92,246,0.4); padding:10px 12px; border-radius:8px; margin-bottom:16px; font-size:0.82rem; color:#ddd6fe;">
+      <strong>Demo:</strong> <code>admin@skyinten.com</code> / <code>admin123</code>
+      <button type="button" class="btn-purple" style="padding:4px 10px; font-size:0.74rem; margin-left:8px;" onclick="fillDemoAdmin()">Auto-Fill</button>
+    </div>
+    <form onsubmit="handleAdminLogin(event)">
+      <div class="form-group"><label style="color:#cbd5e1;">Admin Email</label><input type="email" id="aLoginEmail" class="form-input" style="background:#27272a; border-color:#3f3f46; color:#fff;" required></div>
+      <div class="form-group"><label style="color:#cbd5e1;">Password</label><input type="password" id="aLoginPass" class="form-input" style="background:#27272a; border-color:#3f3f46; color:#fff;" required></div>
+      <button type="submit" class="btn-purple" style="width:100%;">Sign In as Super Admin</button>
+      <div id="aLoginFeedback" class="form-feedback"></div>
+    </form>
+  </div>
+
+  <!-- Super Admin Dashboard -->
+  <div id="adminDashboardBox" class="dash-layout" style="display:none;">
+    <aside class="dash-sidebar">
+      <div>
+        <button class="side-item active" onclick="switchAdminTab('paneOverview', this)">Overview</button>
+        <button class="side-item" onclick="switchAdminTab('tabManageHacks', this)">Manage Hackathons</button>
+        <button class="side-item" onclick="switchAdminTab('tabManageStudents', this)">Manage Students</button>
+        <button class="side-item" onclick="switchAdminTab('tabManageRegs', this)">Registrations & Certs</button>
+        <button class="side-item" onclick="switchAdminTab('tabResults', this)">Results & Email Logs</button>
+        <button class="side-item" onclick="adminLogout()">Logout</button>
+      </div>
+      <div>
+        <a href="/dashboard" class="side-item" style="text-decoration:none;"><i class="fa-solid fa-user-graduate"></i> Student View</a>
+      </div>
+    </aside>
+
+    <main class="dash-main">
+      <!-- Overview Pane -->
+      <div id="paneOverview" class="a-pane active">
+        <div class="welcome-banner">
+          <div>
+            <h1>Welcome, Super Admin!</h1>
+            <p>Manage all hackathons, student records, and verified certificates from one unified console.</p>
+            <button class="btn-purple" onclick="openHackModal()"><i class="fa-solid fa-plus"></i> Create New Hackathon</button>
+          </div>
+          <div style="font-size: 4rem; color: #7c3aed; opacity: 0.85;"><i class="fa-solid fa-shield-halved"></i></div>
+        </div>
+
+        <div class="perf-card">
+          <div class="perf-ring-wrap">
+            <h3 style="color:#e2e8f0; font-size:1rem; margin-bottom:4px;">Platform Health</h3>
+            <p style="color:#94a3b8; font-size:0.8rem;">certificate issuance rate</p>
+            <div class="perf-ring">
+              <strong id="adminCertRate">100%</strong>
+              <span>Active</span>
+            </div>
+          </div>
+          <div class="perf-grid">
+            <div class="perf-item"><div class="perf-icon"><i class="fa-solid fa-users"></i></div><div><div class="perf-label">Total Students</div><div class="perf-val" id="statStudents">0</div></div></div>
+            <div class="perf-item"><div class="perf-icon"><i class="fa-solid fa-trophy"></i></div><div><div class="perf-label">Total Hackathons</div><div class="perf-val" id="statHackathons">0</div></div></div>
+            <div class="perf-item"><div class="perf-icon"><i class="fa-solid fa-file-signature"></i></div><div><div class="perf-label">Total Applications</div><div class="perf-val" id="statRegs">0</div></div></div>
+            <div class="perf-item"><div class="perf-icon"><i class="fa-solid fa-certificate"></i></div><div><div class="perf-label">Certificates Issued</div><div class="perf-val" id="statCerts">0</div></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Manage Hackathons -->
+      <div id="tabManageHacks" class="a-pane">
+        <div class="dark-panel">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+            <h2>Manage Hackathons</h2>
+            <button class="btn-purple" onclick="openHackModal()"><i class="fa-solid fa-plus"></i> New Hackathon</button>
+          </div>
+          <div class="table-wrap">
+            <table class="admin-table">
+              <thead><tr><th>Title</th><th>Date</th><th>Prize Pool</th><th>Modules</th><th>Status</th><th>Actions</th></tr></thead>
+              <tbody id="adminHacksBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Manage Students -->
+      <div id="tabManageStudents" class="a-pane">
+        <div class="dark-panel">
+          <h2 style="margin-bottom:16px;">Manage Students</h2>
+          <div class="table-wrap">
+            <table class="admin-table">
+              <thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>College</th><th>Skills</th><th>Actions</th></tr></thead>
+              <tbody id="adminStudentsBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Registrations & Certificates -->
+      <div id="tabManageRegs" class="a-pane">
+        <div class="dark-panel">
+          <h2 style="margin-bottom:16px;">Hackathon Registrations & Certificates</h2>
+          <div class="table-wrap">
+            <table class="admin-table">
+              <thead><tr><th>Student</th><th>Hackathon</th><th>Track</th><th>Team</th><th>Status</th><th>Certificate</th><th>Actions</th></tr></thead>
+              <tbody id="adminRegsBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Results & Email Logs -->
+      <div id="tabResults" class="a-pane">
+        <div class="dark-panel">
+          <h2 style="margin-bottom:16px;">Automatic Hackathon Results & Delivered Emails</h2>
+          <div class="table-wrap">
+            <table class="admin-table">
+              <thead><tr><th>Student</th><th>Email</th><th>Hackathon</th><th>Rank & Score</th><th>Result</th><th>Email Status</th></tr></thead>
+              <tbody id="adminResultsBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Create/Edit Hackathon Modal -->
+  <div class="modal-overlay" id="hackEditModal">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal('hackEditModal')">&times;</button>
+      <h3 id="hackModalTitle" style="margin-bottom:16px;">Create Hackathon</h3>
+      <form onsubmit="saveHackathon(event)">
+        <input type="hidden" id="editHackId">
+        <div class="form-group"><label>Title</label><input type="text" id="editHackTitle" class="form-input" required></div>
+        <div class="form-group"><label>Date</label><input type="text" id="editHackDate" class="form-input" placeholder="Dec 12 - 14, 2026"></div>
+        <div class="form-group"><label>Prize Pool</label><input type="text" id="editHackPrize" class="form-input" placeholder="₹2,50,000"></div>
+        <div class="form-group"><label>Duration</label><input type="text" id="editHackDuration" class="form-input" placeholder="48 Hours"></div>
+        <div class="form-group"><label>Tracks (comma separated)</label><input type="text" id="editHackTracks" class="form-input"></div>
+        <div class="form-group"><label>Modules (comma separated)</label><input type="text" id="editHackModules" class="form-input" placeholder="Ideation & Architecture, Core Build, Final Pitch"></div>
+        <div class="form-group"><label>Status</label>
+          <select id="editHackStatus" class="form-input"><option value="Open">Open</option><option value="Upcoming">Upcoming</option><option value="Completed">Completed</option></select>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Save Hackathon</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Edit Student Modal -->
+  <div class="modal-overlay" id="studentEditModal">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal('studentEditModal')">&times;</button>
+      <h3 style="margin-bottom:16px;">Edit Student Details</h3>
+      <form onsubmit="saveStudentAdmin(event)">
+        <input type="hidden" id="editStuId">
+        <div class="form-group"><label>Name</label><input type="text" id="editStuName" class="form-input" required></div>
+        <div class="form-group"><label>Email</label><input type="email" id="editStuEmail" class="form-input" required></div>
+        <div class="form-group"><label>Phone</label><input type="text" id="editStuPhone" class="form-input"></div>
+        <div class="form-group"><label>College</label><input type="text" id="editStuCollege" class="form-input"></div>
+        <div class="form-group"><label>Skills</label><input type="text" id="editStuSkills" class="form-input"></div>
+        <button type="submit" class="btn btn-primary btn-block">Update Student</button>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="js/firebase-config.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    let adminData = { hackathons: [], students: [], registrations: [] };
+    let currentAdmin = JSON.parse(localStorage.getItem('skyinten_user') || 'null');
+
+    document.addEventListener('DOMContentLoaded', () => {
+      if (currentAdmin && currentAdmin.role === 'admin') loadAdminOverview();
+    });
+
+    function fillDemoAdmin() {
+      document.getElementById('aLoginEmail').value = 'admin@skyinten.com';
+      document.getElementById('aLoginPass').value = 'admin123';
+    }
+
+    async function handleAdminLogin(e) {
+      e.preventDefault();
+      const res = await fetch('/api/auth/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: document.getElementById('aLoginEmail').value, password: document.getElementById('aLoginPass').value })
+      });
+      const data = await res.json();
+      if (data.success && data.user.role === 'admin') {
+        currentAdmin = data.user;
+        localStorage.setItem('skyinten_user', JSON.stringify(currentAdmin));
+        loadAdminOverview();
+      } else {
+        document.getElementById('aLoginFeedback').textContent = data.success ? 'Super Admin role required.' : (data.message || 'Invalid credentials');
+        document.getElementById('aLoginFeedback').className = 'form-feedback error';
+      }
+    }
+
+    function adminLogout() { localStorage.removeItem('skyinten_user'); location.reload(); }
+
+    async function loadAdminOverview() {
+      document.getElementById('adminLoginBox').style.display = 'none';
+      document.getElementById('adminDashboardBox').style.display = 'grid';
+
+      const res = await fetch('/api/admin/overview');
+      const data = await res.json();
+      if (!data.success) return;
+
+      adminData = data;
+      const issued = data.registrations.filter(r => r.certificateStatus === 'Issued').length;
+      document.getElementById('statStudents').textContent = data.students.length;
+      document.getElementById('statHackathons').textContent = data.hackathons.length;
+      document.getElementById('statRegs').textContent = data.registrations.length;
+      document.getElementById('statCerts').textContent = issued;
+      document.getElementById('adminCertRate').textContent = data.registrations.length ? Math.round((issued / data.registrations.length) * 100) + '%' : '0%';
+
+      renderAdminHacks();
+      renderAdminStudents();
+      renderAdminRegs();
+      renderAdminResults();
+    }
+
+    function renderAdminHacks() {
+      document.getElementById('adminHacksBody').innerHTML = adminData.hackathons.map(h => `
+        <tr>
+          <td><strong>${h.title}</strong></td><td>${h.date}</td><td>${h.prizePool}</td>
+          <td><small style="color:#a1a1aa;">${(h.modules && h.modules.length) ? h.modules.join(' • ') : '3 Standard Modules'}</small></td>
+          <td><span class="badge-live">${h.status || 'Open'}</span></td>
+          <td>
+            <button class="btn-purple btn-xs" onclick="publishResults('${h.id}')">Publish Results</button>
+            <button class="btn btn-outline btn-xs" onclick="editHackathon('${h.id}')">Edit</button>
+            <button class="btn btn-ghost btn-xs" style="color:#f43f5e;" onclick="deleteHackathon('${h.id}')">Delete</button>
+          </td>
+        </tr>`).join('');
+    }
+
+    function renderAdminResults() {
+      const el = document.getElementById('adminResultsBody');
+      if (!el) return;
+      el.innerHTML = adminData.registrations.map(r => `
+        <tr>
+          <td><strong>${r.name}</strong></td>
+          <td>${r.email}</td>
+          <td>${r.hackathonTitle || r.hackathonId}</td>
+          <td>${r.rank ? `Rank #${r.rank} • <strong>${r.score}/100</strong>` : 'Pending Evaluation'}</td>
+          <td><span class="badge-live">${r.resultStatus || r.status || 'Confirmed'}</span></td>
+          <td>${r.resultEmailSent ? '<span style="color:#22c55e; font-weight:700;"><i class="fa-solid fa-envelope-circle-check"></i> Delivered</span>' : '<span style="color:#a1a1aa;">Queued</span>'}</td>
+        </tr>`).join('');
+    }
+
+    async function publishResults(hackId) {
+      const res = await fetch(`/api/admin/hackathons/${hackId}/publish-results`, { method: 'POST' });
+      const data = await res.json();
+      alert(data.message || 'Results published!');
+      loadAdminOverview();
+    }
+
+    function renderAdminStudents() {
+      document.getElementById('adminStudentsBody').innerHTML = adminData.students.map(s => `
+        <tr>
+          <td><strong>${s.name}</strong></td><td>${s.email}</td><td>${s.phone || '-'}</td><td>${s.college || '-'}</td><td>${s.skills || '-'}</td>
+          <td>
+            <button class="btn btn-outline btn-xs" onclick="openEditStudent('${s.id}')">Edit</button>
+            <button class="btn btn-ghost btn-xs" style="color:#f43f5e;" onclick="deleteStudent('${s.id}')">Delete</button>
+          </td>
+        </tr>`).join('');
+    }
+
+    function renderAdminRegs() {
+      document.getElementById('adminRegsBody').innerHTML = adminData.registrations.map(r => `
+        <tr>
+          <td><strong>${r.name}</strong><br><small style="color:#a1a1aa;">${r.email}</small></td>
+          <td>${r.hackathonTitle || r.hackathonId}</td><td>${r.track}</td><td>${r.teamName}</td>
+          <td><span class="badge-live">${r.status || 'Confirmed'}</span></td>
+          <td>${r.certificateStatus === 'Issued' ? `<strong style="color:#22c55e;">${r.certificateId}</strong>` : 'Pending'}</td>
+          <td><button class="btn-purple btn-xs" onclick="issueCertificate('${r.id}')">Issue Cert</button></td>
+        </tr>`).join('');
+    }
+
+    function openHackModal() {
+      document.getElementById('hackModalTitle').textContent = 'Create Hackathon';
+      document.getElementById('editHackId').value = '';
+      document.getElementById('editHackTitle').value = '';
+      document.getElementById('editHackDate').value = '';
+      document.getElementById('editHackPrize').value = '';
+      document.getElementById('editHackDuration').value = '48 Hours';
+      document.getElementById('editHackTracks').value = '';
+      document.getElementById('editHackModules').value = 'Ideation & Architecture, Core Build Sprint, Final Demo & Pitch';
+      openModal('hackEditModal');
+    }
+
+    function editHackathon(id) {
+      const h = adminData.hackathons.find(x => x.id === id);
+      if (!h) return;
+      document.getElementById('hackModalTitle').textContent = 'Edit Hackathon';
+      document.getElementById('editHackId').value = h.id;
+      document.getElementById('editHackTitle').value = h.title;
+      document.getElementById('editHackDate').value = h.date;
+      document.getElementById('editHackPrize').value = h.prizePool;
+      document.getElementById('editHackDuration').value = h.duration;
+      document.getElementById('editHackTracks').value = (h.tracks || []).join(', ');
+      document.getElementById('editHackModules').value = (h.modules || []).join(', ');
+      document.getElementById('editHackStatus').value = h.status || 'Open';
+      openModal('hackEditModal');
+    }
+
+    async function saveHackathon(e) {
+      e.preventDefault();
+      const id = document.getElementById('editHackId').value;
+      await fetch(id ? `/api/admin/hackathons/${id}` : '/api/admin/hackathons', {
+        method: id ? 'PUT' : 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          title: document.getElementById('editHackTitle').value,
+          date: document.getElementById('editHackDate').value,
+          prizePool: document.getElementById('editHackPrize').value,
+          duration: document.getElementById('editHackDuration').value,
+          tracks: document.getElementById('editHackTracks').value,
+          modules: document.getElementById('editHackModules').value,
+          status: document.getElementById('editHackStatus').value
+        })
+      });
+      closeModal('hackEditModal');
+      loadAdminOverview();
+    }
+
+    async function deleteHackathon(id) { await fetch(`/api/admin/hackathons/${id}`, { method: 'DELETE' }); loadAdminOverview(); }
+
+    function openEditStudent(id) {
+      const s = adminData.students.find(x => x.id === id);
+      if (!s) return;
+      document.getElementById('editStuId').value = s.id;
+      document.getElementById('editStuName').value = s.name;
+      document.getElementById('editStuEmail').value = s.email;
+      document.getElementById('editStuPhone').value = s.phone || '';
+      document.getElementById('editStuCollege').value = s.college || '';
+      document.getElementById('editStuSkills').value = s.skills || '';
+      openModal('studentEditModal');
+    }
+
+    async function saveStudentAdmin(e) {
+      e.preventDefault();
+      await fetch(`/api/admin/students/${document.getElementById('editStuId').value}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: document.getElementById('editStuName').value,
+          email: document.getElementById('editStuEmail').value,
+          phone: document.getElementById('editStuPhone').value,
+          college: document.getElementById('editStuCollege').value,
+          skills: document.getElementById('editStuSkills').value
+        })
+      });
+      closeModal('studentEditModal');
+      loadAdminOverview();
+    }
+
+    async function deleteStudent(id) { await fetch(`/api/admin/students/${id}`, { method: 'DELETE' }); loadAdminOverview(); }
+
+    async function issueCertificate(regId) {
+      const certId = 'SKY-' + Math.floor(100000 + Math.random() * 900000);
+      await fetch(`/api/admin/registrations/${regId}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ status: 'Completed', certificateStatus: 'Issued', certificateId: certId })
+      });
+      loadAdminOverview();
+    }
+
+    function switchAdminTab(paneId, btn) {
+      document.querySelectorAll('.side-item').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.a-pane').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(paneId).classList.add('active');
+    }
+  </script>
+</body>
+</html>

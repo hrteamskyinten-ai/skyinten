@@ -131,7 +131,7 @@
       "title": "Hackathon Hero 2026: Global Tech Sprint",
       "tagline": "Code, Innovate, Win Real Internships & Cash Rewards",
       "prizePool": "₹2,50,000 + Top Hiring Pipeline",
-      "status": "Registration Open",
+      "status": "Completed",
       "startDate": "December 12, 2026",
       "duration": "48 Hours Live Virtual",
       "participantsCount": 3420,
@@ -255,8 +255,94 @@
       "a": "Absolutely! Enrolled learners receive VIP mentor guidance and fast-track team matching during all Skyinten hackathons to test and showcase their skills."
     }
   ],
-  "users": [],
+  "users": [
+    {
+      "id": "admin_demo_1",
+      "name": "Super Admin",
+      "email": "admin@skyinten.com",
+      "password": "admin123",
+      "phone": "+91 98765 00001",
+      "role": "admin",
+      "status": "Active",
+      "createdAt": "2026-11-27T04:37:52.114Z"
+    },
+    {
+      "id": "student_demo_1",
+      "name": "Aarav Sharma",
+      "email": "student@skyinten.com",
+      "password": "student123",
+      "phone": "+91 98765 43210",
+      "role": "student",
+      "college": "IIT Delhi",
+      "skills": "React, Node.js, Python, Docker",
+      "github": "https://github.com/aarav-sharma",
+      "bio": "Full-stack developer & AI enthusiast building scalable web apps.",
+      "status": "Active",
+      "createdAt": "2026-11-27T04:37:52.135Z"
+    }
+  ],
   "enrollments": [],
-  "hackathonRegistrations": [],
-  "inquiries": []
+  "hackathonRegistrations": [
+    {
+      "id": "hack_demo_1",
+      "hackathonId": "hackathon-hero-2026",
+      "hackathonTitle": "Hackathon Hero 2026",
+      "userId": "student_demo_1",
+      "name": "Aarav Sharma",
+      "email": "student@skyinten.com",
+      "phone": "+91 98765 43210",
+      "track": "Autonomous AI & Agentic Systems",
+      "teamName": "Quantum Builders",
+      "status": "Completed",
+      "certificateStatus": "Issued",
+      "certificateId": "SKY-HH26-8841",
+      "registeredAt": "2026-10-15T10:30:00.000Z",
+      "score": 95,
+      "rank": 1,
+      "resultStatus": "Winner",
+      "resultEmailSent": true,
+      "resultPublishedAt": "2026-11-27T04:57:50.156Z"
+    },
+    {
+      "id": "hack_demo_2",
+      "hackathonId": "cloud-sprint-2026",
+      "hackathonTitle": "Cloud Native Sprint 2026",
+      "userId": "student_demo_1",
+      "name": "Aarav Sharma",
+      "email": "student@skyinten.com",
+      "phone": "+91 98765 43210",
+      "track": "High-Throughput Web & FinTech",
+      "teamName": "Solo Pioneer",
+      "status": "Winner",
+      "certificateStatus": "Issued",
+      "certificateId": "SKY-CN26-9920",
+      "registeredAt": "2026-08-20T14:15:00.000Z"
+    },
+    {
+      "id": "hack_1795755587004",
+      "hackathonId": "hackathon-hero-2026",
+      "name": "navya",
+      "email": "navysri.undavalli@gmail.com",
+      "phone": "9347869519",
+      "track": "High-Throughput Web & FinTech",
+      "experience": "Beginner",
+      "teamName": "Solo Pioneer",
+      "registeredAt": "2026-11-27T04:59:47.004Z",
+      "status": "Completed",
+      "certificateStatus": "Issued",
+      "certificateId": "SKY-318796"
+    }
+  ],
+  "inquiries": [],
+  "emailLogs": [
+    {
+      "id": "mail_1795755470156_0",
+      "to": "student@skyinten.com",
+      "studentName": "Aarav Sharma",
+      "hackathonTitle": "Hackathon Hero 2026: Global Tech Sprint",
+      "subject": "Results Published: Hackathon Hero 2026: Global Tech Sprint (Winner)",
+      "body": "Hi Aarav Sharma, your result for Hackathon Hero 2026: Global Tech Sprint is Winner (Rank #1, Score: 95/100). Certificate ID: SKY-HH26-8841.",
+      "sentAt": "2026-11-27T04:57:50.156Z"
+    }
+  ]
 }

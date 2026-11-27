@@ -3,307 +3,400 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Student Portal & Dashboard | Skyinten Technologies</title>
-  <meta name="description" content="Skyinten Student Dashboard. Access enrolled course modules, hackathon progress, and internship readiness benchmarks.">
+  <title>Student Dashboard | Skyinten Technologies</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="stylesheet" href="css/styles.css">
+  <style>
+    body { background: #0f0f11; color: #f8fafc; margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; }
+    .dash-topbar { background: #0b1120; border-bottom: 1px solid #1e293b; padding: 12px 24px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; }
+    .dash-topbar .brand-name { color: #fff; }
+    .dash-nav { display: flex; gap: 22px; }
+    .dash-nav a { color: #cbd5e1; font-size: 0.92rem; font-weight: 600; text-decoration: none; }
+    .dash-nav a:hover { color: #fff; }
+    .avatar-circle { width: 36px; height: 36px; border-radius: 50%; background: #fff; color: #0f172a; font-weight: 800; display: flex; align-items: center; justify-content: center; font-size: 0.95rem; }
+    .dash-layout { display: grid; grid-template-columns: 220px 1fr; min-height: calc(100vh - 61px); }
+    .dash-sidebar { background: #18181b; border-right: 1px solid #27272a; padding: 24px 0; display: flex; flex-direction: column; justify-content: space-between; }
+    .side-item { display: flex; align-items: center; gap: 10px; padding: 12px 22px; color: #d4d4d8; font-size: 0.92rem; font-weight: 600; cursor: pointer; border: none; background: none; width: 100%; text-align: left; transition: 0.2s; }
+    .side-item:hover { color: #fff; background: rgba(255,255,255,0.05); }
+    .side-item.active { background: #ffffff; color: #0f172a; font-weight: 700; }
+    .dash-main { padding: 28px 32px; background: #0f0f11; }
+    .welcome-banner { background: linear-gradient(135deg, #ede9fe 0%, #f3e8ff 100%); border-radius: 14px; padding: 28px 32px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; color: #1e1b4b; }
+    .welcome-banner h1 { color: #7c3aed; font-size: 1.65rem; margin-bottom: 8px; }
+    .welcome-banner p { color: #4c1d95; font-size: 0.92rem; margin-bottom: 16px; max-width: 460px; }
+    .btn-purple { background: #8b5cf6; color: #fff; border: none; padding: 10px 20px; border-radius: 8px; font-weight: 700; cursor: pointer; text-decoration: none; display: inline-block; }
+    .btn-purple:hover { background: #7c3aed; }
+    .perf-card { background: #1c1c1e; border: 1px solid #27272a; border-radius: 14px; padding: 28px; display: grid; grid-template-columns: 280px 1fr; gap: 28px; align-items: center; }
+    .perf-ring-wrap { text-align: center; border-right: 1px solid #27272a; padding-right: 24px; }
+    .perf-ring { width: 130px; height: 130px; border-radius: 50%; border: 10px solid #e2e8f0; border-top-color: #22c55e; margin: 16px auto 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .perf-ring strong { font-size: 1.6rem; color: #22c55e; }
+    .perf-ring span { font-size: 0.75rem; color: #94a3b8; }
+    .perf-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+    .perf-item { display: flex; align-items: center; gap: 14px; }
+    .perf-icon { width: 40px; height: 40px; border-radius: 10px; background: rgba(34, 197, 94, 0.15); color: #22c55e; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; }
+    .perf-label { font-size: 0.82rem; color: #a1a1aa; }
+    .perf-val { font-size: 1.05rem; font-weight: 700; color: #fff; }
+    .d-pane { display: none; }
+    .d-pane.active { display: block; }
+    .dark-panel { background: #1c1c1e; border: 1px solid #27272a; border-radius: 14px; padding: 24px; }
+    .dark-panel label { color: #cbd5e1; }
+    .dark-panel .form-input { background: #27272a; border-color: #3f3f46; color: #fff; }
+    .profile-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .hack-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+    .hack-card { background: #27272a; border: 1px solid #3f3f46; border-radius: 12px; padding: 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
+    .cert-box { border: 4px double #0284c7; padding: 32px; text-align: center; background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border-radius: 10px; color: #0f172a; }
+    @media (max-width: 768px) {
+      .dash-nav { display: none; }
+      .dash-layout { grid-template-columns: 1fr; }
+      .dash-sidebar { flex-direction: row; overflow-x: auto; padding: 8px; border-right: none; border-bottom: 1px solid #27272a; }
+      .side-item { white-space: nowrap; padding: 8px 14px; font-size: 0.82rem; }
+      .perf-card { grid-template-columns: 1fr; }
+      .perf-ring-wrap { border-right: none; border-bottom: 1px solid #27272a; padding-right: 0; padding-bottom: 20px; }
+      .profile-grid { grid-template-columns: 1fr; }
+    }
+  </style>
 </head>
-<body class="bg-dark text-light">
-
-  <!-- NAVIGATION BAR -->
-  <header class="navbar" id="navbar">
-    <div class="container nav-container">
-      <a href="/" class="brand-logo">
-        <div class="logo-symbol"><i class="fa-solid fa-bolt"></i></div>
-        <span class="brand-name">SKY<span>INTEN</span></span>
-      </a>
-
-      <nav class="nav-links" id="navLinks">
-        <a href="/" class="nav-item">Home</a>
-        <a href="/courses" class="nav-item">Courses</a>
-        <a href="/hackathons" class="nav-item">Hackathons</a>
-        <a href="/internships" class="nav-item">Internships</a>
-        <a href="/about" class="nav-item">About Us</a>
-        <a href="/contact" class="nav-item">Contact</a>
-      </nav>
-
-      <div class="nav-actions">
-        <div id="authActionsLoggedOut" class="auth-buttons">
-          <button class="btn btn-outline" onclick="openModal('loginModal')">Sign In</button>
-          <button class="btn btn-primary" onclick="openModal('registerModal')">Get Started</button>
-        </div>
-        <div id="authActionsLoggedIn" class="auth-buttons" style="display: none;">
-          <a href="/dashboard" class="btn btn-outline active"><i class="fa-solid fa-user-circle"></i> <span id="navUserName">Dashboard</span></a>
-          <button class="btn btn-ghost" onclick="logout()"><i class="fa-solid fa-right-from-bracket"></i></button>
-        </div>
-        <button class="menu-toggle" id="menuToggle" aria-label="Toggle Navigation">
-          <i class="fa-solid fa-bars"></i>
-        </button>
-      </div>
+<body>
+  <header class="dash-topbar">
+    <a href="/" class="brand-logo" style="text-decoration:none;">
+      <div class="logo-symbol"><i class="fa-solid fa-bolt"></i></div>
+      <span class="brand-name">SKY<span>INTEN</span></span>
+    </a>
+    <nav class="dash-nav">
+      <a href="/">Home</a>
+      <a href="/about">About</a>
+      <a href="/courses">Courses</a>
+      <a href="/hackathons">Hackathons</a>
+      <a href="/contact">Contact</a>
+    </nav>
+    <div style="display:flex; align-items:center; gap:12px;">
+      <a href="/admin" id="adminLinkBtn" style="display:none; color:#fb923c; font-size:0.84rem; font-weight:700; text-decoration:none;">Super Admin</a>
+      <div class="avatar-circle" id="topAvatar">U</div>
     </div>
   </header>
 
-  <!-- DASHBOARD CONTAINER -->
-  <section class="dashboard-page-section" style="padding: 50px 0 90px 0;">
-    <div class="container">
-      <div id="notLoggedInPrompt" style="display: none; text-align: center; padding: 60px 20px; background: var(--bg-card); border-radius: var(--radius-lg); border: 1px solid var(--border-color);">
-        <div class="logo-symbol" style="margin: 0 auto 20px auto;"><i class="fa-solid fa-lock"></i></div>
-        <h2>Student Authentication Required</h2>
-        <p style="color: var(--text-muted); margin: 12px 0 24px 0;">Please log in or create an account to view your enrolled courses and benchmarks.</p>
-        <button class="btn btn-primary btn-lg" onclick="openModal('loginModal')">Sign In to Dashboard</button>
-        <button class="btn btn-outline btn-lg" onclick="openModal('registerModal')" style="margin-left: 10px;">Create Account</button>
-      </div>
-
-      <div id="loggedInDashboard" style="display: none;">
-        <!-- Header Profile -->
-        <div class="dashboard-header" style="background: var(--bg-card); padding: 28px; border-radius: var(--radius-lg); border: 1px solid var(--border-color);">
-          <div class="user-info">
-            <div class="avatar" style="width: 58px; height: 58px; font-size: 1.6rem;"><i class="fa-solid fa-user-graduate"></i></div>
-            <div>
-              <h2 id="pageDashUserName" style="font-size: 1.6rem;">Student Name</h2>
-              <p id="pageDashUserEmail" style="color: var(--text-muted); font-size: 0.95rem;">student@skyinten.com</p>
-            </div>
-          </div>
-          <div class="dash-badges">
-            <span class="badge-fire"><i class="fa-solid fa-shield-check"></i> Verified Learner</span>
-            <button class="btn btn-outline" onclick="logout()" style="margin-left: 14px;"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
-          </div>
-        </div>
-
-        <!-- Dashboard Navigation Tabs -->
-        <div class="dashboard-tabs" style="margin-top: 30px;">
-          <button class="dash-tab active" onclick="switchPageDashTab('pTabEnrollments')"><i class="fa-solid fa-book-open"></i> Enrolled Courses</button>
-          <button class="dash-tab" onclick="switchPageDashTab('pTabHackathons')"><i class="fa-solid fa-trophy"></i> Hackathon Registrations</button>
-          <button class="dash-tab" onclick="switchPageDashTab('pTabInternship')"><i class="fa-solid fa-chart-line"></i> Internship Readiness & Reviews</button>
-        </div>
-
-        <!-- Tab Contents -->
-        <div class="dash-content-body">
-          <!-- Courses Tab -->
-          <div id="pTabEnrollments" class="dash-tab-pane active">
-            <div id="pageDashEnrollmentsList" class="dash-list">
-              <!-- Rendered via JS -->
-            </div>
-          </div>
-
-          <!-- Hackathon Tab -->
-          <div id="pTabHackathons" class="dash-tab-pane">
-            <div id="pageDashHackathonsList" class="dash-list">
-              <!-- Rendered via JS -->
-            </div>
-          </div>
-
-          <!-- Internship Tab -->
-          <div id="pTabInternship" class="dash-tab-pane">
-            <div class="internship-eval-card" style="background: var(--bg-card); border-radius: var(--radius-lg); padding: 32px; border: 1px solid var(--border-color);">
-              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
-                <h3>Internship Qualification Benchmark</h3>
-                <span class="badge-live">Benchmarking Active</span>
-              </div>
-              <p style="color: var(--text-muted);">Learners with scores exceeding 85% are automatically submitted to startup referral batches.</p>
-              
-              <div style="margin: 24px 0;">
-                <div style="display: flex; justify-content: space-between; font-weight: 700; margin-bottom: 6px;">
-                  <span>Current Metric Score</span>
-                  <span class="score-highlight">88% (Placement Ready)</span>
-                </div>
-                <div class="progress-bar-container" style="height: 14px;">
-                  <div class="progress-bar-fill" style="width: 88%;"></div>
-                </div>
-              </div>
-
-              <div class="checklist-items" style="margin-bottom: 30px;">
-                <div class="check-row"><i class="fa-solid fa-check text-success"></i> Course Work Attendance (>85% Completed)</div>
-                <div class="check-row"><i class="fa-solid fa-check text-success"></i> Capstone Pull Request Code Review Passed</div>
-                <div class="check-row"><i class="fa-solid fa-check text-success"></i> Verified Completion Certificate Generated</div>
-                <div class="check-row"><i class="fa-solid fa-clock text-warning"></i> Round 1 Technical Mock Interview</div>
-              </div>
-
-              <button class="btn btn-primary btn-lg" onclick="alert('Interview slot request dispatched to the placement coordinator!')">
-                <i class="fa-solid fa-calendar-check"></i> Schedule Placement Mock Interview
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
+  <!-- Login View -->
+  <div id="studentLoginBox" style="max-width: 440px; margin: 60px auto; padding: 28px; background: #1c1c1e; border: 1px solid #27272a; border-radius: 14px;">
+    <h2 style="color:#fff; margin-bottom:6px; text-align:center;">Student Dashboard Sign In</h2>
+    <p style="color:#a1a1aa; font-size:0.88rem; text-align:center; margin-bottom:18px;">Access your courses, hackathons, certificates & profile.</p>
+    <div style="background:rgba(139,92,246,0.15); border:1px solid rgba(139,92,246,0.4); padding:10px 12px; border-radius:8px; margin-bottom:16px; font-size:0.82rem; color:#ddd6fe;">
+      <strong>Demo:</strong> <code>student@skyinten.com</code> / <code>student123</code>
+      <button type="button" class="btn-purple" style="padding:4px 10px; font-size:0.74rem; margin-left:8px;" onclick="fillDemoStudent()">Auto-Fill</button>
     </div>
-  </section>
+    <form onsubmit="handlePortalLogin(event)">
+      <div class="form-group"><label style="color:#cbd5e1;">Email</label><input type="email" id="pLoginEmail" class="form-input" style="background:#27272a; border-color:#3f3f46; color:#fff;" required></div>
+      <div class="form-group"><label style="color:#cbd5e1;">Password</label><input type="password" id="pLoginPass" class="form-input" style="background:#27272a; border-color:#3f3f46; color:#fff;" required></div>
+      <button type="submit" class="btn-purple" style="width:100%;">Sign In</button>
+      <div id="pLoginFeedback" class="form-feedback"></div>
+    </form>
+  </div>
 
-  <!-- AUTH MODALS -->
-  <div class="modal-overlay" id="loginModal">
-    <div class="modal-box">
-      <button class="modal-close" onclick="closeModal('loginModal')">&times;</button>
-      <div class="modal-header">
-        <div class="logo-symbol small"><i class="fa-solid fa-bolt"></i></div>
-        <h3>Welcome Back</h3>
-        <p>Sign in to your Skyinten Student Dashboard</p>
+  <!-- Dashboard View -->
+  <div id="studentPanelBox" class="dash-layout" style="display:none;">
+    <aside class="dash-sidebar">
+      <div>
+        <button class="side-item active" onclick="switchDashPane('paneHome', this)">Home</button>
+        <button class="side-item" onclick="switchDashPane('paneCourses', this)">My Courses</button>
+        <button class="side-item" onclick="switchDashPane('paneAssignments', this)">My Assignments</button>
+        <button class="side-item" onclick="switchDashPane('paneHackathons', this)">My Hackathons</button>
+        <button class="side-item" onclick="switchDashPane('paneDetails', this)">My Details</button>
+        <button class="side-item" onclick="portalLogout()">Logout</button>
       </div>
-      <form id="loginForm" onsubmit="handleLogin(event)">
-        <div class="form-group"><label>Email Address</label><input type="email" id="loginEmail" required class="form-input"></div>
-        <div class="form-group"><label>Password</label><input type="password" id="loginPassword" required class="form-input"></div>
-        <button type="submit" class="btn btn-primary btn-block">Sign In</button>
-        <div id="loginFeedback" class="form-feedback"></div>
-      </form>
+      <div>
+        <a href="/contact" class="side-item" style="text-decoration:none;"><i class="fa-regular fa-circle-question"></i> Help</a>
+      </div>
+    </aside>
+
+    <main class="dash-main">
+      <!-- Home Pane -->
+      <div id="paneHome" class="d-pane active">
+        <div class="welcome-banner">
+          <div>
+            <h1>Welcome, <span id="sHeaderName">Student</span> The Problem-Solver!</h1>
+            <p>Learn from industry experts with exclusive content designed to boost your skills.</p>
+            <a href="/courses" class="btn-purple">Explore Our Courses</a>
+          </div>
+          <div style="font-size: 4rem; color: #7c3aed; opacity: 0.85;"><i class="fa-solid fa-laptop-code"></i></div>
+        </div>
+
+        <div class="perf-card">
+          <div class="perf-ring-wrap">
+            <h3 style="color:#e2e8f0; font-size:1rem; margin-bottom:4px;">Overall performance</h3>
+            <p style="color:#94a3b8; font-size:0.8rem;">course completion rate</p>
+            <div class="perf-ring">
+              <strong id="perfRate">0%</strong>
+              <span>Skill Up</span>
+            </div>
+          </div>
+          <div class="perf-grid">
+            <div class="perf-item"><div class="perf-icon"><i class="fa-solid fa-book"></i></div><div><div class="perf-label">Total enroll courses</div><div class="perf-val" id="statEnrolled">0</div></div></div>
+            <div class="perf-item"><div class="perf-icon"><i class="fa-solid fa-video"></i></div><div><div class="perf-label">Live class attended</div><div class="perf-val">4</div></div></div>
+            <div class="perf-item"><div class="perf-icon"><i class="fa-solid fa-circle-check"></i></div><div><div class="perf-label">Applied Hackathons</div><div class="perf-val" id="statHacks">0</div></div></div>
+            <div class="perf-item"><div class="perf-icon"><i class="fa-solid fa-circle-question"></i></div><div><div class="perf-label">Certificates Issued</div><div class="perf-val" id="statCerts">0</div></div></div>
+            <div class="perf-item"><div class="perf-icon"><i class="fa-solid fa-clock"></i></div><div><div class="perf-label">Hours spent</div><div class="perf-val">18 hrs</div></div></div>
+            <div class="perf-item"><div class="perf-icon"><i class="fa-solid fa-list-check"></i></div><div><div class="perf-label">Assignments available</div><div class="perf-val">3</div></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- My Courses -->
+      <div id="paneCourses" class="d-pane">
+        <div class="dark-panel">
+          <h2 style="margin-bottom:16px;">My Courses</h2>
+          <div id="studentCoursesList" class="hack-grid"></div>
+        </div>
+      </div>
+
+      <!-- My Assignments -->
+      <div id="paneAssignments" class="d-pane">
+        <div class="dark-panel">
+          <h2 style="margin-bottom:8px;">My Assignments & Hackathon Modules</h2>
+          <p style="color:#a1a1aa; font-size:0.88rem; margin-bottom:18px;">Complete and submit each module from your applied hackathons.</p>
+          <div id="studentAssignmentsList" class="hack-grid"></div>
+        </div>
+      </div>
+
+      <!-- My Hackathons & Certificates -->
+      <div id="paneHackathons" class="d-pane">
+        <div class="dark-panel">
+          <h2 style="margin-bottom:16px;">My Hackathons & Certificates</h2>
+          <div id="studentHackathonsList" class="hack-grid"></div>
+        </div>
+      </div>
+
+      <!-- My Details (Edit Profile) -->
+      <div id="paneDetails" class="d-pane">
+        <div class="dark-panel">
+          <h2 style="margin-bottom:16px;">My Details</h2>
+          <form onsubmit="saveStudentProfile(event)">
+            <div class="profile-grid">
+              <div class="form-group"><label>Full Name</label><input type="text" id="profName" class="form-input" required></div>
+              <div class="form-group"><label>Email Address</label><input type="email" id="profEmail" class="form-input" required></div>
+              <div class="form-group"><label>Phone Number</label><input type="text" id="profPhone" class="form-input"></div>
+              <div class="form-group"><label>College / Organization</label><input type="text" id="profCollege" class="form-input"></div>
+              <div class="form-group"><label>Skills</label><input type="text" id="profSkills" class="form-input"></div>
+              <div class="form-group"><label>GitHub URL</label><input type="url" id="profGithub" class="form-input"></div>
+            </div>
+            <div class="form-group"><label>Bio</label><textarea id="profBio" rows="3" class="form-input"></textarea></div>
+            <button type="submit" class="btn-purple"><i class="fa-solid fa-floppy-disk"></i> Save Changes</button>
+            <div id="profFeedback" class="form-feedback"></div>
+          </form>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Certificate Modal -->
+  <div class="modal-overlay" id="certModal">
+    <div class="modal-box" style="max-width: 600px;">
+      <button class="modal-close" onclick="closeModal('certModal')">&times;</button>
+      <div class="cert-box">
+        <div class="pill-badge" style="margin-bottom:10px;"><i class="fa-solid fa-award"></i> Verified Credential</div>
+        <h2>Certificate of Achievement</h2>
+        <p style="font-size:0.9rem; color:#475569;">This certifies that</p>
+        <h1 id="certStudentName" style="color:#0284c7; margin:8px 0;">Student Name</h1>
+        <p style="font-size:0.92rem;">has successfully participated in</p>
+        <h3 id="certHackTitle" style="margin:6px 0;">Hackathon Hero 2026</h3>
+        <p id="certTrack" style="color:#64748b; font-size:0.85rem; margin-bottom:14px;">Track</p>
+        <div style="display:flex; justify-content:space-between; border-top:1px solid #cbd5e1; padding-top:12px; font-size:0.8rem;">
+          <span>ID: <strong id="certIdText">SKY-0000</strong></span>
+          <span>Status: <strong style="color:#059669;">Verified</strong></span>
+        </div>
+      </div>
+      <div style="text-align:center; margin-top:14px;">
+        <button class="btn btn-primary" onclick="window.print()"><i class="fa-solid fa-print"></i> Print / Save PDF</button>
+      </div>
     </div>
   </div>
 
-  <div class="modal-overlay" id="registerModal">
-    <div class="modal-box">
-      <button class="modal-close" onclick="closeModal('registerModal')">&times;</button>
-      <div class="modal-header">
-        <div class="logo-symbol small"><i class="fa-solid fa-bolt"></i></div>
-        <h3>Create Your Account</h3>
-        <p>Start learning with lifetime access</p>
-      </div>
-      <form id="registerForm" onsubmit="handleRegister(event)">
-        <div class="form-group"><label>Full Name</label><input type="text" id="regName" required class="form-input"></div>
-        <div class="form-group"><label>Email Address</label><input type="email" id="regEmail" required class="form-input"></div>
-        <div class="form-group"><label>Phone Number</label><input type="tel" id="regPhone" class="form-input"></div>
-        <div class="form-group"><label>Password</label><input type="password" id="regPassword" required class="form-input"></div>
-        <button type="submit" class="btn btn-primary btn-block">Complete Registration</button>
-        <div id="registerFeedback" class="form-feedback"></div>
-      </form>
-    </div>
-  </div>
-
-  <!-- FOOTER -->
-  <footer class="footer">
-    <div class="container footer-container">
-      <div class="footer-col brand-col">
-        <a href="/" class="brand-logo">
-          <div class="logo-symbol"><i class="fa-solid fa-bolt"></i></div>
-          <span class="brand-name">SKY<span>INTEN</span></span>
-        </a>
-        <p class="footer-tagline">Skyinten Technologies Pvt. Ltd. — The ultimate career accelerator for ambitious software developers.</p>
-      </div>
-      <div class="footer-col">
-        <h4>Navigation</h4>
-        <ul>
-          <li><a href="/">Home</a></li>
-          <li><a href="/courses">All Courses</a></li>
-          <li><a href="/hackathons">Hackathon Hero 2026</a></li>
-          <li><a href="/internships">Internship Framework</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h4>Company</h4>
-        <ul>
-          <li><a href="/about">About Skyinten</a></li>
-          <li><a href="/contact">Contact Support</a></li>
-          <li><a href="/dashboard">Student Portal</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h4>Policies</h4>
-        <ul>
-          <li><a href="javascript:void(0)" onclick="openPolicyModal('refund')">7-Day Refund Policy</a></li>
-          <li><a href="javascript:void(0)" onclick="openPolicyModal('delivery')">Digital Delivery Terms</a></li>
-          <li><a href="javascript:void(0)" onclick="openPolicyModal('privacy')">Privacy Policy</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <div class="container d-flex justify-between align-center">
-        <p>&copy; 2026 Skyinten Technologies Pvt. Ltd. All rights reserved.</p>
-      </div>
-    </div>
-  </footer>
-
+  <script type="module" src="js/firebase-config.js"></script>
   <script src="js/app.js"></script>
   <script>
+    let activeUser = JSON.parse(localStorage.getItem('skyinten_user') || 'null');
     document.addEventListener('DOMContentLoaded', () => {
-      initDashboardPage();
+      if (activeUser && activeUser.id) loadStudentPortal(activeUser.id);
     });
 
-    async function initDashboardPage() {
-      const notLoggedIn = document.getElementById('notLoggedInPrompt');
-      const loggedIn = document.getElementById('loggedInDashboard');
+    function fillDemoStudent() {
+      document.getElementById('pLoginEmail').value = 'student@skyinten.com';
+      document.getElementById('pLoginPass').value = 'student123';
+    }
 
-      if (!currentUser) {
-        if (notLoggedIn) notLoggedIn.style.display = 'block';
-        if (loggedIn) loggedIn.style.display = 'none';
-        return;
-      }
-
-      if (notLoggedIn) notLoggedIn.style.display = 'none';
-      if (loggedIn) loggedIn.style.display = 'block';
-
-      document.getElementById('pageDashUserName').textContent = currentUser.name;
-      document.getElementById('pageDashUserEmail').textContent = currentUser.email;
-
-      try {
-        const res = await fetch(`/api/dashboard/${currentUser.id}`);
-        const data = await res.json();
-
-        // Render enrollments
-        const enrollList = document.getElementById('pageDashEnrollmentsList');
-        if (data.enrollments && data.enrollments.length > 0) {
-          enrollList.innerHTML = data.enrollments.map(enr => `
-            <div class="dash-item-card" style="padding: 24px;">
-              <div>
-                <h3 style="font-size: 1.25rem; margin-bottom: 6px;">${enr.courseTitle}</h3>
-                <p style="font-size: 0.88rem; color: #94a3b8;">Enrolled: ${new Date(enr.date).toLocaleDateString()} • Progress: ${enr.progress}% • Lifetime Access</p>
-                <div class="progress-bar-container" style="max-width: 350px; margin: 10px 0;">
-                  <div class="progress-bar-fill" style="width: ${enr.progress}%;"></div>
-                </div>
-              </div>
-              <div style="display: flex; gap: 10px;">
-                <button class="btn btn-outline" onclick="alert('Accessing Video Library & Cloud Lab Sandbox...')">
-                  <i class="fa-solid fa-play"></i> Watch Lectures
-                </button>
-                <button class="btn btn-primary" onclick="alert('Accessing Github Classroom repository...')">
-                  <i class="fa-solid fa-code"></i> Open Repo
-                </button>
-              </div>
-            </div>
-          `).join('');
-        } else {
-          enrollList.innerHTML = `
-            <div style="text-align: center; padding: 40px; background: var(--bg-card); border-radius: var(--radius-md); border: 1px solid var(--border-color);">
-              <p style="color: #94a3b8; margin-bottom: 16px; font-size: 1.1rem;">You are not enrolled in any program yet.</p>
-              <a href="/courses" class="btn btn-primary">Browse All Programs</a>
-            </div>
-          `;
-        }
-
-        // Render hackathons
-        const hackList = document.getElementById('pageDashHackathonsList');
-        if (data.hackathons && data.hackathons.length > 0) {
-          hackList.innerHTML = data.hackathons.map(h => `
-            <div class="dash-item-card" style="padding: 24px;">
-              <div>
-                <h3 style="font-size: 1.25rem; margin-bottom: 6px;">Hackathon Hero 2026</h3>
-                <p style="font-size: 0.88rem; color: #94a3b8;">Track: ${h.track} • Team: ${h.teamName}</p>
-                <p style="font-size: 0.8rem; color: #38bdf8; margin-top: 4px;"><i class="fa-solid fa-calendar"></i> Dec 12 - 14, 2026 Virtual Live</p>
-              </div>
-              <div>
-                <span class="badge-live" style="font-size: 0.9rem; padding: 6px 14px;">Confirmed Spot</span>
-              </div>
-            </div>
-          `).join('');
-        } else {
-          hackList.innerHTML = `
-            <div style="text-align: center; padding: 40px; background: var(--bg-card); border-radius: var(--radius-md); border: 1px solid var(--border-color);">
-              <p style="color: #94a3b8; margin-bottom: 16px; font-size: 1.1rem;">No hackathon registrations found.</p>
-              <a href="/hackathons" class="btn btn-accent">Register for Hackathon Hero</a>
-            </div>
-          `;
-        }
-
-      } catch (err) {
-        console.error(err);
+    async function handlePortalLogin(e) {
+      e.preventDefault();
+      const res = await fetch('/api/auth/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: document.getElementById('pLoginEmail').value, password: document.getElementById('pLoginPass').value })
+      });
+      const data = await res.json();
+      if (data.success) {
+        activeUser = data.user;
+        localStorage.setItem('skyinten_user', JSON.stringify(activeUser));
+        loadStudentPortal(activeUser.id);
+      } else {
+        document.getElementById('pLoginFeedback').textContent = data.message || 'Login failed';
+        document.getElementById('pLoginFeedback').className = 'form-feedback error';
       }
     }
 
-    function switchPageDashTab(tabId) {
-      document.querySelectorAll('.dash-tab').forEach(tab => tab.classList.remove('active'));
-      document.querySelectorAll('.dash-tab-pane').forEach(pane => pane.classList.remove('active'));
+    function portalLogout() {
+      localStorage.removeItem('skyinten_user');
+      location.reload();
+    }
 
-      event.currentTarget.classList.add('active');
-      document.getElementById(tabId).classList.add('active');
+    async function loadStudentPortal(userId) {
+      document.getElementById('studentLoginBox').style.display = 'none';
+      document.getElementById('studentPanelBox').style.display = 'grid';
+
+      const res = await fetch(`/api/student/profile/${userId}`);
+      const data = await res.json();
+      if (!data.success) return;
+
+      const u = data.user;
+      activeUser = u;
+      localStorage.setItem('skyinten_user', JSON.stringify(u));
+
+      document.getElementById('sHeaderName').textContent = u.name;
+      document.getElementById('topAvatar').textContent = (u.name || 'U')[0].toUpperCase();
+      if (u.role === 'admin') document.getElementById('adminLinkBtn').style.display = 'inline-block';
+
+      document.getElementById('profName').value = u.name || '';
+      document.getElementById('profEmail').value = u.email || '';
+      document.getElementById('profPhone').value = u.phone || '';
+      document.getElementById('profCollege').value = u.college || '';
+      document.getElementById('profSkills').value = u.skills || '';
+      document.getElementById('profGithub').value = u.github || '';
+      document.getElementById('profBio').value = u.bio || '';
+
+      const hacks = data.hackathons || [];
+      const courses = data.enrollments || [];
+      document.getElementById('statEnrolled').textContent = courses.length;
+      document.getElementById('statHacks').textContent = hacks.length;
+      document.getElementById('statCerts').textContent = hacks.filter(h => h.certificateStatus === 'Issued').length;
+      document.getElementById('perfRate').textContent = courses.length ? '78%' : '0%';
+
+      renderHackathonHistory(hacks);
+      renderCourseHistory(courses);
+      renderAssignments(hacks, data.submissions || []);
+    }
+
+    async function saveStudentProfile(e) {
+      e.preventDefault();
+      const fb = document.getElementById('profFeedback');
+      const res = await fetch(`/api/student/profile/${activeUser.id}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: document.getElementById('profName').value,
+          email: document.getElementById('profEmail').value,
+          phone: document.getElementById('profPhone').value,
+          college: document.getElementById('profCollege').value,
+          skills: document.getElementById('profSkills').value,
+          github: document.getElementById('profGithub').value,
+          bio: document.getElementById('profBio').value
+        })
+      });
+      const data = await res.json();
+      if (data.success) {
+        activeUser = data.user;
+        localStorage.setItem('skyinten_user', JSON.stringify(activeUser));
+        document.getElementById('sHeaderName').textContent = activeUser.name;
+        fb.textContent = data.message;
+        fb.className = 'form-feedback success';
+      }
+    }
+
+    function renderHackathonHistory(list) {
+      const el = document.getElementById('studentHackathonsList');
+      if (!list.length) { el.innerHTML = '<p style="color:#a1a1aa;">No applied hackathons yet.</p>'; return; }
+      el.innerHTML = list.map(h => `
+        <div class="hack-card">
+          <div>
+            <div style="display:flex; justify-content:space-between; margin-bottom:8px;">
+              <span class="badge-live">${h.status || 'Confirmed'}</span>
+              <small style="color:#a1a1aa;">${new Date(h.registeredAt).toLocaleDateString()}</small>
+            </div>
+            <h4 style="color:#fff; margin-bottom:4px;">${h.hackathonTitle || h.hackathonId}</h4>
+            <p style="font-size:0.84rem; color:#cbd5e1;">Track: ${h.track}</p>
+            <p style="font-size:0.84rem; color:#cbd5e1;">Team: ${h.teamName}</p>
+            ${h.rank ? `<p style="font-size:0.84rem; color:#a78bfa; margin-top:4px;"><strong>Result:</strong> ${h.resultStatus || h.status} • Rank #${h.rank} (${h.score}/100)</p>` : ''}
+            ${h.resultEmailSent ? `<p style="font-size:0.78rem; color:#22c55e; margin-top:2px;"><i class="fa-solid fa-envelope-circle-check"></i> Result delivered to ${h.email}</p>` : ''}
+          </div>
+          <div style="border-top:1px solid #3f3f46; padding-top:10px; display:flex; justify-content:space-between; align-items:center;">
+            ${h.certificateStatus === 'Issued'
+              ? `<span style="color:#22c55e; font-size:0.82rem; font-weight:700;">${h.certificateId}</span>
+                 <button class="btn-purple" style="padding:5px 12px; font-size:0.78rem;" onclick="openCertificate('${(h.hackathonTitle || h.hackathonId).replace(/'/g, "\\'")}', '${h.track.replace(/'/g, "\\'")}', '${h.certificateId}')">View Certificate</button>`
+              : `<span style="color:#a1a1aa; font-size:0.82rem;">Certificate: Pending</span>`}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderCourseHistory(list) {
+      const el = document.getElementById('studentCoursesList');
+      if (!list.length) { el.innerHTML = '<p style="color:#a1a1aa;">No enrolled courses yet. <a href="/courses" style="color:#a78bfa;">Explore Courses</a></p>'; return; }
+      el.innerHTML = list.map(c => `<div class="hack-card"><h4 style="color:#fff;">${c.courseTitle}</h4><p style="color:#cbd5e1; font-size:0.85rem;">Progress: ${c.progress}%</p></div>`).join('');
+    }
+
+    function renderAssignments(hacks, submissions) {
+      const el = document.getElementById('studentAssignmentsList');
+      if (!el) return;
+      if (!hacks.length) { el.innerHTML = '<p style="color:#a1a1aa;">Apply to a hackathon to unlock its module assignments.</p>'; return; }
+      const cards = [];
+      hacks.forEach(h => {
+        (h.modules || []).forEach((mod, idx) => {
+          const sub = submissions.find(s => s.hackathonId === h.hackathonId && s.moduleName === mod);
+          const inputId = `subLink_${h.hackathonId}_${idx}`;
+          cards.push(`
+            <div class="hack-card">
+              <div>
+                <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+                  <span style="font-size:0.75rem; color:#a78bfa; font-weight:700;">${h.hackathonTitle || h.hackathonId}</span>
+                  <span class="badge-live" style="${sub ? 'background:rgba(34,197,94,0.2);color:#22c55e;' : ''}">${sub ? 'Submitted' : 'Pending'}</span>
+                </div>
+                <h4 style="color:#fff; margin-bottom:6px;">Module ${idx + 1}: ${mod}</h4>
+              </div>
+              ${sub
+                ? `<p style="font-size:0.8rem; color:#22c55e;"><i class="fa-solid fa-circle-check"></i> Submitted: <a href="${sub.link}" target="_blank" style="color:#93c5fd;">${sub.link}</a></p>`
+                : `<div style="display:flex; gap:6px; margin-top:6px;">
+                     <input type="url" id="${inputId}" class="form-input" placeholder="GitHub / Demo URL" style="padding:6px 10px; font-size:0.8rem;">
+                     <button class="btn-purple" style="padding:6px 12px; font-size:0.78rem; white-space:nowrap;" onclick="submitModuleAssignment('${h.hackathonId}', '${mod.replace(/'/g, "\\'")}', '${inputId}')">Submit</button>
+                   </div>`
+              }
+            </div>
+          `);
+        });
+      });
+      el.innerHTML = cards.join('');
+    }
+
+    async function submitModuleAssignment(hackathonId, moduleName, inputId) {
+      const link = document.getElementById(inputId).value || 'https://github.com/skyinten/submission';
+      const res = await fetch('/api/student/assignments/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ userId: activeUser.id, hackathonId, moduleName, link })
+      });
+      const data = await res.json();
+      if (data.success) loadStudentPortal(activeUser.id);
+    }
+
+    function openCertificate(title, track, certId) {
+      document.getElementById('certStudentName').textContent = activeUser.name;
+      document.getElementById('certHackTitle').textContent = title;
+      document.getElementById('certTrack').textContent = 'Track: ' + track;
+      document.getElementById('certIdText').textContent = certId;
+      openModal('certModal');
+    }
+
+    function switchDashPane(paneId, btn) {
+      document.querySelectorAll('.side-item').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.d-pane').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(paneId).classList.add('active');
     }
   </script>
 </body>

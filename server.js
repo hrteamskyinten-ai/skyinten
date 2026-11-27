@@ -329,12 +329,24 @@ app.post('/api/auth/login', (req, res) => {
   }
 
   const userEnrollments = data.enrollments.filter(e => e.userId === user.id);
-  const userHackathons = data.hackathonRegistrations.filter(h => h.userId === user.id);
+  const userHackathons = data.hackathonRegistrations.filter(
+    h => h.userId === user.id || (h.email && h.email.toLowerCase() === user.email.toLowerCase())
+  );
 
   res.json({
     success: true,
     message: 'Login successful!',
-    user: { id: user.id, name: user.name, email: user.email, phone: user.phone },
+    user: {
+      id: user.id,
+      name: user.name,
+      email: user.email,
+      phone: user.phone || '',
+      role: user.role || 'student',
+      college: user.college || '',
+      skills: user.skills || '',
+      github: user.github || '',
+      bio: user.bio || ''
+    },
     enrollments: userEnrollments,
     hackathons: userHackathons
   });
@@ -473,10 +485,351 @@ app.get('/dashboard', (req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'dashboard.html'));
 });
 
+app.get('/admin', (req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'admin.html'));
+});
+
+// =========================================================================
+// STUDENT PROFILE & HACKATHON HISTORY APIs
+// =========================================================================
+app.get('/api/student/profile/:userId', (req, res) => {
+  const data = loadData();
+  const user = data.users.find(u => u.id === req.params.userId);
+  if (!user) return res.status(404).json({ success: false, message: 'Student not found.' });
+
+  const hackathons = data.hackathonRegistrations.filter(
+    h => h.userId === user.id || (h.email && h.email.toLowerCase() === user.email.toLowerCase())
+  ).map(h => {
+    const hackObj = (data.hackathons || []).find(x => x.id === h.hackathonId);
+    return {
+      ...h,
+      modules: (hackObj && hackObj.modules && hackObj.modules.length)
+        ? hackObj.modules
+        : ['Ideation & Architecture', 'Core Build Sprint', 'Final Demo & Evaluation']
+    };
+  });
+  const enrollments = data.enrollments.filter(e => e.userId === user.id);
+  const submissions = (data.assignmentSubmissions || []).filter(s => s.userId === user.id);
+
+  res.json({
+    success: true,
+    user: {
+      id: user.id,
+      name: user.name,
+      email: user.email,
+      phone: user.phone || '',
+      role: user.role || 'student',
+      college: user.college || '',
+      skills: user.skills || '',
+      github: user.github || '',
+      bio: user.bio || ''
+    },
+    hackathons,
+    enrollments,
+    submissions
+  });
+});
+
+app.post('/api/student/assignments/submit', (req, res) => {
+  const { userId, hackathonId, moduleName, link } = req.body;
+  if (!userId || !hackathonId || !moduleName) {
+    return res.status(400).json({ success: false, message: 'Missing required fields.' });
+  }
+  const data = loadData();
+  if (!data.assignmentSubmissions) data.assignmentSubmissions = [];
+  const sub = {
+    id: 'sub_' + Date.now(),
+    userId,
+    hackathonId,
+    moduleName,
+    link: link || 'https://github.com/skyinten/submission',
+    status: 'Submitted',
+    submittedAt: new Date().toISOString()
+  };
+  data.assignmentSubmissions.push(sub);
+  saveData(data);
+  res.json({ success: true, message: `Submitted "${moduleName}"!`, submission: sub });
+});
+
+app.put('/api/student/profile/:userId', (req, res) => {
+  const data = loadData();
+  const idx = data.users.findIndex(u => u.id === req.params.userId);
+  if (idx === -1) return res.status(404).json({ success: false, message: 'Student not found.' });
+
+  const { name, email, phone, college, skills, github, bio } = req.body;
+  if (name) data.users[idx].name = name;
+  if (email) data.users[idx].email = email;
+  if (phone !== undefined) data.users[idx].phone = phone;
+  if (college !== undefined) data.users[idx].college = college;
+  if (skills !== undefined) data.users[idx].skills = skills;
+  if (github !== undefined) data.users[idx].github = github;
+  if (bio !== undefined) data.users[idx].bio = bio;
+
+  saveData(data);
+  const u = data.users[idx];
+  res.json({
+    success: true,
+    message: 'Profile updated successfully!',
+    user: {
+      id: u.id,
+      name: u.name,
+      email: u.email,
+      phone: u.phone || '',
+      role: u.role || 'student',
+      college: u.college || '',
+      skills: u.skills || '',
+      github: u.github || '',
+      bio: u.bio || ''
+    }
+  });
+});
+
+// =========================================================================
+// SUPER ADMIN APIs (Hackathons, Students, Registrations & Certificates)
+// =========================================================================
+app.get('/api/admin/overview', (req, res) => {
+  const data = loadData();
+  const students = data.users
+    .filter(u => u.role !== 'admin')
+    .map(u => ({
+      id: u.id,
+      name: u.name,
+      email: u.email,
+      phone: u.phone || '',
+      college: u.college || '',
+      skills: u.skills || '',
+      github: u.github || '',
+      status: u.status || 'Active',
+      createdAt: u.createdAt || new Date().toISOString()
+    }));
+
+  res.json({
+    success: true,
+    hackathons: data.hackathons || [],
+    students,
+    registrations: data.hackathonRegistrations || [],
+    enrollments: data.enrollments || [],
+    emailLogs: data.emailLogs || []
+  });
+});
+
+app.post('/api/admin/hackathons', (req, res) => {
+  const { title, date, prizePool, duration, tracks, modules, status } = req.body;
+  if (!title) return res.status(400).json({ success: false, message: 'Hackathon title is required.' });
+
+  const data = loadData();
+  const newHack = {
+    id: 'hack-' + Date.now(),
+    title,
+    date: date || 'TBD 2026',
+    prizePool: prizePool || '₹1,00,000',
+    duration: duration || '48 Hours',
+    tracks: Array.isArray(tracks) ? tracks : (tracks ? tracks.split(',').map(t => t.trim()).filter(Boolean) : ['Open Innovation']),
+    modules: Array.isArray(modules) ? modules : (modules ? modules.split(',').map(m => m.trim()).filter(Boolean) : ['Ideation & Architecture', 'Core Build Sprint', 'Final Demo & Evaluation']),
+    status: status || 'Open'
+  };
+  data.hackathons.push(newHack);
+  saveData(data);
+  res.json({ success: true, message: 'Hackathon created!', hackathon: newHack });
+});
+
+app.put('/api/admin/hackathons/:id', (req, res) => {
+  const data = loadData();
+  const idx = data.hackathons.findIndex(h => h.id === req.params.id);
+  if (idx === -1) return res.status(404).json({ success: false, message: 'Hackathon not found.' });
+
+  const { title, date, prizePool, duration, tracks, modules, status } = req.body;
+  if (title) data.hackathons[idx].title = title;
+  if (date) data.hackathons[idx].date = date;
+  if (prizePool) data.hackathons[idx].prizePool = prizePool;
+  if (duration) data.hackathons[idx].duration = duration;
+  if (status) data.hackathons[idx].status = status;
+  if (tracks !== undefined) {
+    data.hackathons[idx].tracks = Array.isArray(tracks)
+      ? tracks
+      : tracks.split(',').map(t => t.trim()).filter(Boolean);
+  }
+  if (modules !== undefined) {
+    data.hackathons[idx].modules = Array.isArray(modules)
+      ? modules
+      : modules.split(',').map(m => m.trim()).filter(Boolean);
+  }
+  saveData(data);
+  res.json({ success: true, message: 'Hackathon updated!', hackathon: data.hackathons[idx] });
+});
+
+// Auto-publish hackathon results & deliver to students' individual emails + dashboards
+app.post('/api/admin/hackathons/:id/publish-results', (req, res) => {
+  const data = loadData();
+  const hack = data.hackathons.find(h => h.id === req.params.id);
+  if (!hack) return res.status(404).json({ success: false, message: 'Hackathon not found.' });
+
+  if (!data.emailLogs) data.emailLogs = [];
+  const regs = data.hackathonRegistrations.filter(r => r.hackathonId === hack.id);
+
+  regs.forEach((reg, idx) => {
+    const score = reg.score || (95 - idx * 4 > 65 ? 95 - idx * 4 : 72);
+    const rank = idx + 1;
+    const resultStatus = rank === 1 ? 'Winner' : rank === 2 ? 'Runner-Up' : 'Qualified';
+    const certId = reg.certificateId || ('SKY-' + Math.floor(100000 + Math.random() * 900000));
+
+    reg.score = score;
+    reg.rank = rank;
+    reg.resultStatus = resultStatus;
+    reg.status = 'Completed';
+    reg.certificateStatus = 'Issued';
+    reg.certificateId = certId;
+    reg.resultEmailSent = true;
+    reg.resultPublishedAt = new Date().toISOString();
+
+    data.emailLogs.unshift({
+      id: 'mail_' + Date.now() + '_' + idx,
+      to: reg.email,
+      studentName: reg.name,
+      hackathonTitle: hack.title,
+      subject: `Results Published: ${hack.title} (${resultStatus})`,
+      body: `Hi ${reg.name}, your result for ${hack.title} is ${resultStatus} (Rank #${rank}, Score: ${score}/100). Certificate ID: ${certId}.`,
+      sentAt: new Date().toISOString()
+    });
+  });
+
+  hack.status = 'Completed';
+  saveData(data);
+  res.json({
+    success: true,
+    message: `Published results for ${regs.length} participant(s) and delivered to their individual emails & dashboards.`,
+    count: regs.length
+  });
+});
+
+app.delete('/api/admin/hackathons/:id', (req, res) => {
+  const data = loadData();
+  data.hackathons = data.hackathons.filter(h => h.id !== req.params.id);
+  saveData(data);
+  res.json({ success: true, message: 'Hackathon deleted.' });
+});
+
+app.put('/api/admin/students/:id', (req, res) => {
+  const data = loadData();
+  const idx = data.users.findIndex(u => u.id === req.params.id);
+  if (idx === -1) return res.status(404).json({ success: false, message: 'Student not found.' });
+
+  const { name, email, phone, college, skills, status } = req.body;
+  if (name) data.users[idx].name = name;
+  if (email) data.users[idx].email = email;
+  if (phone !== undefined) data.users[idx].phone = phone;
+  if (college !== undefined) data.users[idx].college = college;
+  if (skills !== undefined) data.users[idx].skills = skills;
+  if (status !== undefined) data.users[idx].status = status;
+  saveData(data);
+  res.json({ success: true, message: 'Student updated!' });
+});
+
+app.delete('/api/admin/students/:id', (req, res) => {
+  const data = loadData();
+  data.users = data.users.filter(u => u.id !== req.params.id);
+  saveData(data);
+  res.json({ success: true, message: 'Student removed.' });
+});
+
+app.put('/api/admin/registrations/:id', (req, res) => {
+  const data = loadData();
+  const idx = data.hackathonRegistrations.findIndex(r => r.id === req.params.id);
+  if (idx === -1) return res.status(404).json({ success: false, message: 'Registration not found.' });
+
+  const { status, certificateStatus, certificateId } = req.body;
+  if (status) data.hackathonRegistrations[idx].status = status;
+  if (certificateStatus) data.hackathonRegistrations[idx].certificateStatus = certificateStatus;
+  if (certificateId) data.hackathonRegistrations[idx].certificateId = certificateId;
+  saveData(data);
+  res.json({ success: true, message: 'Registration updated!', registration: data.hackathonRegistrations[idx] });
+});
+
 // Fallback to index.html for non-API routes
 app.use((req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'index.html'));
 });
+
+function seedDemoAccounts() {
+  const data = loadData();
+  let changed = false;
+
+  if (!data.users.find(u => u.email === 'admin@skyinten.com')) {
+    data.users.push({
+      id: 'admin_demo_1',
+      name: 'Super Admin',
+      email: 'admin@skyinten.com',
+      password: 'admin123',
+      phone: '+91 98765 00001',
+      role: 'admin',
+      status: 'Active',
+      createdAt: new Date().toISOString()
+    });
+    changed = true;
+  }
+
+  if (!data.users.find(u => u.email === 'student@skyinten.com')) {
+    data.users.push({
+      id: 'student_demo_1',
+      name: 'Aarav Sharma',
+      email: 'student@skyinten.com',
+      password: 'student123',
+      phone: '+91 98765 43210',
+      role: 'student',
+      college: 'IIT Delhi',
+      skills: 'React, Node.js, Python, Docker',
+      github: 'https://github.com/aarav-sharma',
+      bio: 'Full-stack developer & AI enthusiast building scalable web apps.',
+      status: 'Active',
+      createdAt: new Date().toISOString()
+    });
+    changed = true;
+  }
+
+  const demoRegs = [
+    {
+      id: 'hack_demo_1',
+      hackathonId: 'hackathon-hero-2026',
+      hackathonTitle: 'Hackathon Hero 2026',
+      userId: 'student_demo_1',
+      name: 'Aarav Sharma',
+      email: 'student@skyinten.com',
+      phone: '+91 98765 43210',
+      track: 'Autonomous AI & Agentic Systems',
+      teamName: 'Quantum Builders',
+      status: 'Completed',
+      certificateStatus: 'Issued',
+      certificateId: 'SKY-HH26-8841',
+      registeredAt: '2026-10-15T10:30:00.000Z'
+    },
+    {
+      id: 'hack_demo_2',
+      hackathonId: 'cloud-sprint-2026',
+      hackathonTitle: 'Cloud Native Sprint 2026',
+      userId: 'student_demo_1',
+      name: 'Aarav Sharma',
+      email: 'student@skyinten.com',
+      phone: '+91 98765 43210',
+      track: 'High-Throughput Web & FinTech',
+      teamName: 'Solo Pioneer',
+      status: 'Winner',
+      certificateStatus: 'Issued',
+      certificateId: 'SKY-CN26-9920',
+      registeredAt: '2026-08-20T14:15:00.000Z'
+    }
+  ];
+
+  demoRegs.forEach(reg => {
+    if (!data.hackathonRegistrations.find(r => r.id === reg.id)) {
+      data.hackathonRegistrations.push(reg);
+      changed = true;
+    }
+  });
+
+  if (changed) saveData(data);
+}
+
+seedDemoAccounts();
 
 app.listen(PORT, () => {
   console.log(`Skyinten Clone Server is running at http://localhost:${PORT}`);

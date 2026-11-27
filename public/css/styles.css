@@ -2029,9 +2029,6 @@ a {
   .contact-card {
     grid-template-columns: 1fr;
   }
-  .footer-container {
-    grid-template-columns: 1fr 1fr;
-  }
 }
 
 @media (max-width: 768px) {
@@ -2049,6 +2046,12 @@ a {
   }
   .nav-links.mobile-open {
     display: flex;
+    align-items: flex-start !important;
+    text-align: left !important;
+  }
+  .nav-links.mobile-open .nav-item {
+    width: 100%;
+    text-align: left;
   }
   .menu-toggle {
     display: block;
@@ -2141,66 +2144,64 @@ a {
     text-align: center;
   }
 
-  /* Courses Hero Mobile View - Preserve Desktop Split Layout */
+  /* Courses / Internships / About Hero Mobile View */
   .courses-hero-section {
-    padding: 10px 0 16px 0 !important;
+    padding: 20px 0 24px 0 !important;
     overflow-x: hidden !important;
   }
   .courses-hero-container {
     display: grid !important;
-    grid-template-columns: 1fr 1fr !important;
-    gap: 8px !important;
-    align-items: stretch !important;
+    grid-template-columns: 1fr !important;
+    gap: 20px !important;
+    align-items: start !important;
     padding-top: 4px !important;
-    padding-left: 10px !important;
-    padding-right: 10px !important;
+    padding-left: 16px !important;
+    padding-right: 16px !important;
     box-sizing: border-box !important;
   }
   .courses-hero-content {
     min-width: 0 !important;
     display: flex !important;
     flex-direction: column !important;
-    justify-content: center !important;
   }
   .courses-hero-title {
-    font-size: 1.05rem !important;
-    margin-bottom: 4px !important;
+    font-size: 1.75rem !important;
+    margin-bottom: 10px !important;
     line-height: 1.2 !important;
-    letter-spacing: -0.3px !important;
-    word-break: break-word !important;
+    letter-spacing: -0.4px !important;
   }
   .courses-hero-subtitle {
-    font-size: 0.68rem !important;
-    margin-bottom: 6px !important;
-    line-height: 1.35 !important;
-    display: -webkit-box !important;
-    -webkit-line-clamp: 2 !important;
-    -webkit-box-orient: vertical !important;
-    overflow: hidden !important;
+    font-size: 0.88rem !important;
+    margin-bottom: 16px !important;
+    line-height: 1.5 !important;
+    display: block !important;
+    -webkit-line-clamp: unset !important;
+    overflow: visible !important;
   }
   .courses-hero-content .pill-badge {
-    margin-bottom: 4px !important;
-    padding: 2px 6px !important;
-    font-size: 0.62rem !important;
+    margin-bottom: 10px !important;
+    padding: 4px 12px !important;
+    font-size: 0.76rem !important;
     align-self: flex-start !important;
   }
   .courses-hero-content .hero-cta-group {
     display: flex !important;
-    flex-direction: column !important;
-    gap: 6px !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    gap: 10px !important;
     width: 100% !important;
     margin-bottom: 0 !important;
   }
   .courses-hero-content .hero-cta-group .btn {
-    width: 100% !important;
-    padding: 6px 8px !important;
-    font-size: 0.68rem !important;
+    width: auto !important;
+    flex: 1 1 auto !important;
+    padding: 10px 14px !important;
+    font-size: 0.84rem !important;
     white-space: nowrap !important;
     text-align: center !important;
-    box-sizing: border-box !important;
   }
   .courses-search-bar {
-    margin-bottom: 5px !important;
+    margin-bottom: 10px !important;
     width: 100% !important;
   }
   .courses-search-bar .search-input-box {
@@ -2208,13 +2209,13 @@ a {
   }
   .courses-search-bar input {
     width: 100% !important;
-    padding: 5px 8px 5px 24px !important;
-    font-size: 0.7rem !important;
+    padding: 10px 14px 10px 38px !important;
+    font-size: 0.86rem !important;
     box-sizing: border-box !important;
   }
   .courses-search-bar i {
-    left: 8px !important;
-    font-size: 0.7rem !important;
+    left: 14px !important;
+    font-size: 0.9rem !important;
   }
   .courses-quick-tags {
     display: flex !important;
@@ -2239,10 +2240,7 @@ a {
     font-size: 0.62rem !important;
   }
   .courses-hero-sidebar {
-    min-width: 0 !important;
-    display: flex !important;
-    width: 100% !important;
-    justify-content: stretch !important;
+    display: none !important;
   }
 
   /* Hackathons Hero Mobile View - Exact Desktop Presentation */
